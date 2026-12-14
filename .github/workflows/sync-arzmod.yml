@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: arzmod-catalog-sync-v6
+  group: arzmod-catalog-sync-v7
   cancel-in-progress: false
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
       - name: Install listing browser and HTTP parser
         run: |
           pip install playwright requests beautifulsoup4
-          playwright install --with-deps chromium
+          playwright install chromium
       - name: Refresh public catalog entries
         run: python scripts/sync_arzmod.py
       - name: Commit catalog changes
