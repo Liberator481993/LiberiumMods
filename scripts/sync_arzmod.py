@@ -23,7 +23,7 @@ def clean_url(value, base):
         return None
     url = urljoin(base, value.strip())
     parsed = urlparse(url)
-    if parsed.scheme != "https" or parsed.hostname not in {"app.arzmod.com", "arzmod.com"}:
+    if parsed.scheme != "https":
         return None
     return urlunparse(parsed._replace(fragment=""))
 
