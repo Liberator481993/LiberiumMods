@@ -41,7 +41,7 @@ def extract_download_url(page, detail_url):
     for item in links:
         text = (item.get("text") or "").lower()
         href = clean_url(item.get("href"), detail_url)
-        if not href:
+        if not href or href.rstrip("/") == detail_url.rstrip("/"):
             continue
         path = urlparse(href).path.lower()
         if any(word in text for word in ("скачать", "download")) or any(
@@ -93,14 +93,20 @@ def parse_detail(browser, url):
         download = extract_download_url(page, url)
         if not download:
             # Some public mod pages use a JavaScript download button instead of an anchor.
-            button = page.get_by_role("button", name=re.compile("скачать|download", re.I)).first
-            if button.count():
+            controls = [
+                page.get_by_role("button", name=re.compile("скачать|download", re.I)).first,
+                page.get_by_role("link", name=re.compile("скачать|download", re.I)).first
+            ]
+            for control in controls:
+                if download or not control.count():
+                    continue
                 try:
-                    with page.expect_download(timeout=5000) as pending:
-                        button.click(timeout=3000)
+                    with page.expect_download(timeout=4000) as pending:
+                        control.click(timeout=2500)
                     download = clean_url(pending.value.url, url)
                 except Exception:
-                    pass
+                    if page.url != url and "/login" not in page.url.lower():
+                        download = clean_url(page.url, url)
         return {
             "id": "arzmod-" + url.rstrip("/").split("/")[-1].lower(),
             "name": title or "Мод ARZMOD",
