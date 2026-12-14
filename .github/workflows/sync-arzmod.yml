@@ -1,6 +1,11 @@
 name: Sync public ARZMOD catalog
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync_arzmod.py"
+      - ".github/workflows/sync-arzmod.yml"
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
