@@ -143,7 +143,9 @@ def collect_listing_urls(page, start_url):
                 if not href:
                     continue
                 path = urlparse(href).path
-                if re.fullmatch(r"/mod/[^/]+/?", path) or re.fullmatch(r"/modpack/[^/]+/?", path):
+                if urlparse(href).hostname == "app.arzmod.com" and (
+                    re.fullmatch(r"/mod/[^/]+/?", path) or re.fullmatch(r"/modpack/[^/]+/?", path)
+                ):
                     found.add(href)
                 elif path == "/mods" and href != current and (
                     "page=" in href or re.search(r"\b(след|next|2|3|4|5)\b", (item.get("text") or "").lower())
