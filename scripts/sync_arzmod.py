@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from urllib.parse import urljoin, urlparse, parse_qs
 import requests
 from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
 
 BASE = "https://app.arzmod.com"
 START_PAGES = [BASE + "/mods", BASE + "/modpacks"]
@@ -41,36 +42,53 @@ def normalize_url(value, base):
 
 
 def collect_pages_and_mods():
+    """Use Chromium only for the JS-rendered listing; parse detail pages with fast HTTP."""
+    found = set()
     queue = list(START_PAGES)
     visited = set()
-    mods = set()
-    while queue and len(visited) < MAX_LISTING_PAGES:
-        current = queue.pop(0)
-        if current in visited:
-            continue
-        visited.add(current)
-        try:
-            final_url, html = get(current)
-            soup = BeautifulSoup(html, "html.parser")
-            for anchor in soup.select("a[href]"):
-                href = normalize_url(anchor.get("href"), final_url)
-                if not href:
-                    continue
-                path = urlparse(href).path
-                if re.fullmatch(r"/mod/[^/]+/?", path) or re.fullmatch(r"/modpack/[^/]+/?", path):
-                    mods.add(href)
-                    continue
-                # Follow only pagination links within the two public listing sections.
-                if path in {"/mods", "/modpacks"} and href not in visited:
-                    query = parse_qs(urlparse(href).query)
-                    text = anchor.get_text(" ", strip=True).lower()
-                    if query or any(token in text for token in ("далее", "след", "next", "»", "›")):
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        page = browser.new_page()
+        while queue and len(visited) < MAX_LISTING_PAGES:
+            current = queue.pop(0)
+            if current in visited:
+                continue
+            visited.add(current)
+            try:
+                page.goto(current, wait_until="domcontentloaded", timeout=25000)
+                page.wait_for_timeout(1200)
+                for _ in range(10):
+                    before = page.locator('a[href*="/mod/"], a[href*="/modpack/"]').count()
+                    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                    page.wait_for_timeout(350)
+                    after = page.locator('a[href*="/mod/"], a[href*="/modpack/"]').count()
+                    if after <= before:
+                        break
+                anchors = page.locator("a[href]").evaluate_all(
+                    "els => els.map(a => ({href:a.href, text:(a.innerText||a.textContent||'').trim()}))"
+                )
+                for anchor in anchors:
+                    href = normalize_url(anchor.get("href"), current)
+                    if not href:
+                        continue
+                    path = urlparse(href).path
+                    if re.fullmatch(r"/mod/[^/]+/?", path) or re.fullmatch(r"/modpack/[^/]+/?", path):
+                        found.add(href)
+                    elif path in {"/mods", "/modpacks"} and href not in visited:
+                        query = parse_qs(urlparse(href).query)
+                        label = (anchor.get("text") or "").lower()
+                        if query or any(token in label for token in ("далее", "след", "next", "»", "›")):
+                            queue.append(href)
+                next_link = page.locator('a:has-text("Следующая"), a:has-text("Далее"), a:has-text("Next")').first
+                if next_link.count():
+                    href = normalize_url(next_link.get_attribute("href"), current)
+                    if href and href not in visited:
                         queue.append(href)
-            print(f"Listing {len(visited)}: {final_url}; discovered {len(mods)} mods")
-        except Exception as exc:
-            print(f"LIST PAGE ERROR {current}: {exc}")
-    return sorted(mods)
-
+                print(f"Listing {len(visited)}: {current}; discovered {len(found)} mods")
+            except Exception as exc:
+                print(f"LIST PAGE ERROR {current}: {exc}")
+        browser.close()
+    return sorted(found)
 
 def extract_download(soup, detail_url):
     for anchor in soup.select("a[href]"):
