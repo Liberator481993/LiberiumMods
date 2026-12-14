@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: arzmod-catalog-sync-v4
+  group: arzmod-catalog-sync-v5
   cancel-in-progress: false
 
 jobs:
