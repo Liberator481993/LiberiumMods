@@ -28,6 +28,7 @@ MAX_LISTING_PAGES = 30
 def get(url):
     response = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
     response.raise_for_status()
+    response.encoding = "utf-8"
     return response.url, response.text
 
 
@@ -102,10 +103,14 @@ def collect_pages_and_mods():
 def extract_download(soup, detail_url):
     for anchor in soup.select("a[href]"):
         label = anchor.get_text(" ", strip=True).lower()
-        href = normalize_url(anchor.get("href"), detail_url)
-        if not href or href.rstrip("/") == detail_url.rstrip("/"):
+        raw = anchor.get("href")
+        if not raw:
             continue
-        path = urlparse(href).path.lower()
+        href = urljoin(detail_url, raw.strip())
+        parsed = urlparse(href)
+        if parsed.scheme != "https" or href.rstrip("/") == detail_url.rstrip("/"):
+            continue
+        path = parsed.path.lower()
         if "скачать" in label or "download" in label or "/download/" in path or path.endswith((".lua", ".zip", ".rar", ".7z", ".apk", ".cleo", ".txt")):
             if "/login" not in href.lower():
                 return href
@@ -123,13 +128,15 @@ def parse_detail(url):
 
         author = ""
         for i, line in enumerate(lines):
-            if re.match(r"Автор(?: мода| сборки)?\s*:", line, re.I):
+            if re.match(r"Автор(?: мода| сборки)?\s*:?\s*$", line, re.I):
+                if i + 1 < len(lines):
+                    author = lines[i + 1].strip()
+                break
+            if re.match(r"Автор(?: мода| сборки)?\s*:\s*.+", line, re.I):
                 author = re.sub(r"^Автор(?: мода| сборки)?\s*:", "", line, flags=re.I).strip()
-                if not author and i + 1 < len(lines):
-                    author = lines[i + 1]
                 break
         if not author:
-            match = re.search(r"Автор(?: мода| сборки)?\s*:\s*([^\n]+)", body, re.I)
+            match = re.search(r"Автор(?: мода| сборки)?\s*:?\s*([^\n]+)", body, re.I)
             author = match.group(1).strip() if match else "Автор указан на ARZMOD"
 
         version_match = re.search(r"Версия\s*([0-9][A-Za-z0-9._+-]*)", body, re.I)
