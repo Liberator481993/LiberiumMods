@@ -6,12 +6,9 @@ mirrored. Every entry keeps its original publisher page and author attribution.
 """
 import json
 import re
-import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlparse, parse_qs
-import requests
-from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
 BASE = "https://app.arzmod.com"
@@ -23,13 +20,6 @@ HEADERS = {
 }
 TIMEOUT = 15
 MAX_LISTING_PAGES = 30
-
-
-def get(url):
-    response = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
-    response.raise_for_status()
-    response.encoding = "utf-8"
-    return response.url, response.text
 
 
 def normalize_url(value, base):
