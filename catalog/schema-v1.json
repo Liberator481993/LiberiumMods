@@ -28,7 +28,7 @@
               "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
               "listingUrl": { "type": "string", "format": "uri" },
               "publisher": { "type": "string" },
-              "syncMode": { "enum": ["manual", "feed", "api", "official"] }
+              "syncMode": { "enum": ["manual", "feed", "api", "official", "public-page"] }
             }
           }
         }
