@@ -22,7 +22,7 @@ HEADERS = {
     "Accept-Language": "ru,en;q=0.8",
 }
 TIMEOUT = 15
-MAX_LISTING_PAGES = 80
+MAX_LISTING_PAGES = 30
 
 
 def get(url):
@@ -86,7 +86,7 @@ def collect_pages_and_mods():
                     elif path in {"/mods", "/modpacks"} and href not in visited:
                         query = parse_qs(urlparse(href).query)
                         label = (anchor.get("text") or "").lower()
-                        if query or any(token in label for token in ("далее", "след", "next", "»", "›")):
+                        if any(key in query for key in ("page", "p")) or any(token in label for token in ("далее", "след", "next", "»", "›")):
                             queue.append(href)
                 next_link = page.locator('a:has-text("Следующая"), a:has-text("Далее"), a:has-text("Next")').first
                 if next_link.count():
