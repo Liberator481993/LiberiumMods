@@ -153,14 +153,24 @@ def parse_detail(page, url):
                 break
 
         if not download:
-            control = page.get_by_role("button", name=re.compile("скачать|download", re.I)).first
+            control = page.locator("a,button,[role=button]").filter(
+                has_text=re.compile("скачать|download", re.I)
+            ).first
             if control.count():
                 try:
-                    with page.expect_download(timeout=5000) as pending:
-                        control.click(timeout=2500)
+                    with page.expect_download(timeout=4500) as pending:
+                        control.click(timeout=2000)
                     download = pending.value.url
                 except Exception:
-                    page.wait_for_timeout(1200)
+                    try:
+                        with page.expect_popup(timeout=1800) as popup_info:
+                            control.click(timeout=1500)
+                        popup = popup_info.value
+                        popup.wait_for_load_state("domcontentloaded", timeout=2500)
+                        if popup.url.startswith("https://") and popup.url.rstrip("/") != url.rstrip("/"):
+                            download = popup.url
+                    except Exception:
+                        page.wait_for_timeout(900)
                 if not download and page.url.startswith("https://") and page.url.rstrip("/") != url.rstrip("/"):
                     download = page.url
                 if not download and captured_downloads:
