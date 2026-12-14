@@ -194,7 +194,7 @@ def main():
     except FileNotFoundError:
         old = {"schemaVersion": 1, "catalogVersion": 1, "items": []}
 
-    existing = {item.get("id"): item for item in old.get("items", []) if item.get("source", {}).get("type") != "external"}
+    existing = {item.get("id"): item for item in old.get("items", []) if item.get("id")}
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         page = browser.new_page()
@@ -204,6 +204,8 @@ def main():
         browser.close()
 
     print(f"Found {len(urls)} public ARZMOD detail pages")
+    if not urls:
+        raise RuntimeError("ARZMOD returned no public mod links; refusing to replace the catalog with an empty list.")
     def scrape_chunk(chunk):
         results = []
         with sync_playwright() as worker_playwright:
@@ -221,7 +223,11 @@ def main():
         for batch in executor.map(scrape_chunk, chunks):
             imported.extend(batch)
 
-    merged = list(existing.values()) + imported
+    if not imported:
+        raise RuntimeError("No mod detail pages could be parsed; existing catalog was left unchanged.")
+    for item in imported:
+        existing[item["id"]] = item
+    merged = list(existing.values())
     merged.sort(key=lambda x: (x.get("category", ""), x.get("name", "").lower()))
     old["schemaVersion"] = 1
     old["catalogVersion"] = int(old.get("catalogVersion", 0)) + 1
