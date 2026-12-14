@@ -1,6 +1,781 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 2,
-  "updatedAt": "2026-12-14T15:14:25.834449+00:00",
-  "items": []
+  "catalogVersion": 3,
+  "updatedAt": "2026-12-14T15:23:20.639544+00:00",
+  "items": [
+    {
+      "id": "arzmod-zamenka-interera-avtobazara",
+      "name": "ÐÐ°Ð¼ÐµÐ½ÐºÐ° Ð¸Ð½ÑÐµÑÑÐµÑÐ° Ð°Ð²ÑÐ¾Ð±Ð°Ð·Ð°ÑÐ° - Arizona Mods",
+      "description": "",
+      "category": "Сборки",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:17.647350+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/zamenka-interera-avtobazara",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-zamenka-na-skin-venoma",
+      "name": "ÐÐ°Ð¼ÐµÐ½ÐºÐ° Ð½Ð° ÑÐºÐ¸Ð½ ÐÐµÐ½Ð¾Ð¼Ð° - Arizona Mods",
+      "description": "",
+      "category": "Сборки",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:18.310846+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/zamenka-na-skin-venoma",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-zamenka-na-skin-rebekka",
+      "name": "ÐÐ°Ð¼ÐµÐ½ÐºÐ° Ð½Ð° ÑÐºÐ¸Ð½ Ð ÐµÐ±ÐµÐºÐºÐ° - Arizona Mods",
+      "description": "",
+      "category": "Сборки",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:17.983107+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/zamenka-na-skin-rebekka",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-zamenka-na-starye-skiny-pd",
+      "name": "ÐÐ°Ð¼ÐµÐ½ÐºÐ° Ð½Ð° ÑÑÐ°ÑÑÐµ ÑÐºÐ¸Ð½Ñ ÐÐ - Arizona Mods",
+      "description": "",
+      "category": "Сборки",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:18.649218+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/zamenka-na-starye-skiny-pd",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-zamenki-na-altushku",
+      "name": "ÐÐ°Ð¼ÐµÐ½ÐºÐ¸ Ð½Ð° ÐÐ»ÑÑÑÑÐºÑ - Arizona Mods",
+      "description": "",
+      "category": "Сборки",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:18.976944+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/zamenki-na-altushku",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-zamenki-na-friren",
+      "name": "ÐÐ°Ð¼ÐµÐ½ÐºÐ¸ Ð½Ð° Ð¤ÑÐ¸ÑÐµÐ½ - Arizona Mods",
+      "description": "",
+      "category": "Сборки",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:19.310251+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/zamenki-na-friren",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-zamenki-na-hikku-hikku-istoka",
+      "name": "ÐÐ°Ð¼ÐµÐ½ÐºÐ¸ Ð½Ð° Ð¥Ð¸ÐºÐºÑ/Ð¥Ð¸ÐºÐºÑ ÐÑÑÐ¾ÐºÐ° - Arizona Mods",
+      "description": "",
+      "category": "Сборки",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:19.644125+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/zamenki-na-hikku-hikku-istoka",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-zamenki-na-kollektsionnye-seta-leg-kachestva",
+      "name": "ÐÐ°Ð¼ÐµÐ½ÐºÐ¸ Ð½Ð° ÐºÐ¾Ð»Ð»ÐµÐºÑÐ¸Ð¾Ð½Ð½ÑÐµ ÑÐµÑÐ° (Ð»ÐµÐ³.ÐºÐ°ÑÐµÑÑÐ²Ð°) - Arizona Mods",
+      "description": "",
+      "category": "Сборки",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:20.003494+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/zamenki-na-kollektsionnye-seta-leg-kachestva",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-zamenki-na-skin-s-w-a-t-id-285",
+      "name": "ÐÐ°Ð¼ÐµÐ½ÐºÐ¸ Ð½Ð° ÑÐºÐ¸Ð½ S.W.A.T.(id 285)  - Arizona Mods",
+      "description": "",
+      "category": "Сборки",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:20.314954+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/zamenki-na-skin-s-w-a-t-id-285",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-zamenki-na-skiny-v-t-mno-ch-rnom-stile",
+      "name": "ÐÐ°Ð¼ÐµÐ½ÐºÐ¸ Ð½Ð° ÑÐºÐ¸Ð½Ñ Ð² ÑÃ«Ð¼Ð½Ð¾-ÑÃ«ÑÐ½Ð¾Ð¼ ÑÑÐ¸Ð»Ðµ - Arizona Mods",
+      "description": "",
+      "category": "Сборки",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:20.638666+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/zamenki-na-skiny-v-t-mno-ch-rnom-stile",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-raznotsvetnye-karty",
+      "name": "Ð Ð°Ð·Ð½Ð¾ÑÐ²ÐµÑÐ½ÑÐµ ÐºÐ°ÑÑÑ - Arizona Mods",
+      "description": "",
+      "category": "Сборки",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:16.977588+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/raznotsvetnye-karty",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-pinkarz20",
+      "name": "Ð Ð¾Ð·Ð¾Ð²Ð°Ñ ÑÐ±Ð¾ÑÐºÐ° ARIZONA 2.0 - Arizona Mods",
+      "description": "",
+      "category": "Сборки",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:16.646106+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/pinkarz20",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-standartnye-raznotsvetnye-derevya",
+      "name": "Ð¡ÑÐ°Ð½Ð´Ð°ÑÑÐ½ÑÐµ + ÑÐ°Ð·Ð½Ð¾ÑÐ²ÐµÑÐ½ÑÐµ Ð´ÐµÑÐµÐ²ÑÑ - Arizona Mods",
+      "description": "",
+      "category": "Сборки",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:17.312442+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/standartnye-raznotsvetnye-derevya",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-aimbot-neomloader",
+      "name": "aimbot NeomLoader - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:08.317130+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/aimbot-neomloader",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-alarmbs",
+      "name": "AlarmBS - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:07.981152+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/alarmbs",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-anti-stolb-2",
+      "name": "Anti Stolb - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:07.309965+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/anti-stolb-2",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-arizona-car-guard",
+      "name": "Arizona Car Guard - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:06.780484+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/arizona-car-guard",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-arizona-chess",
+      "name": "Arizona Chess - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:09.313643+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/arizona-chess",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-arizona-helper",
+      "name": "Arizona&Rodina Helper - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:07.678595+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/arizona-helper",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-autoclicker",
+      "name": "AutoClicker - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:09.648438+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/autoclicker",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-autoneftbs",
+      "name": "AutoNeftBS - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:10.338182+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/autoneftbs",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-carhelper",
+      "name": "Carhelper - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:09.981841+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/carhelper",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-greenzone",
+      "name": "GreenZoneð¢ - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:10.646626+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/greenzone",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-incassatorhelper",
+      "name": "IncassatorHelper - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:11.650220+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/incassatorhelper",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-kleymo",
+      "name": "Kleymo - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:11.984598+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/kleymo",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-kolokol-neomloader",
+      "name": "kolokol(Neom Loader) - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:12.327800+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/kolokol-neomloader",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-light-taxi",
+      "name": "Light Taxi - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:12.648607+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/light-taxi",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-mesh",
+      "name": "MesH - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:13.317826+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/mesh",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-moresettings-news-engine",
+      "name": "MoreSettings news engine - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:13.646579+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/moresettings-news-engine",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-oilhelper-by-mlyc-nazemnye-vodnye-neftevyshki-2",
+      "name": "OilHelper by MLyc | ÐÐ°Ð·ÐµÐ¼Ð½ÑÐµ / ÐÐ¾Ð´Ð½ÑÐµ Ð½ÐµÑÑÐµÐ²ÑÑÐºÐ¸ - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:13.979388+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/oilhelper-by-mlyc-nazemnye-vodnye-neftevyshki-2",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-roadhelper",
+      "name": "RoadHelper - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:14.650665+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/roadhelper",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-rodina-t-skin-mobile-ustanovka-lyubyh-skinov-po-id",
+      "name": "Rodina T-Skin Mobile | Ð£ÑÑÐ°Ð½Ð¾Ð²ÐºÐ° Ð»ÑÐ±ÑÑ ÑÐºÐ¸Ð½Ð¾Ð² Ð¿Ð¾ id - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:14.983231+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/rodina-t-skin-mobile-ustanovka-lyubyh-skinov-po-id",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-silent-aim-2",
+      "name": "silent aim - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:15.674997+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/silent-aim-2",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-weaponbutton-v1-0",
+      "name": "WeaponButton V1.0 - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:16.317035+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/weaponbutton-v1-0",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-hub-core-tsentr-skriptov",
+      "name": "| Hub Core | Ð¦ÐµÐ½ÑÑ Ð¡ÐºÑÐ¸Ð¿ÑÐ¾Ð² | - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:11.315038+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/hub-core-tsentr-skriptov",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-bot-na-len-i-hlopok",
+      "name": "ÐÐ¾Ñ Ð½Ð° Ð»ÐµÐ½ Ð¸ ÑÐ»Ð¾Ð¿Ð¾Ðº (NeoMLoader) - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:06.978970+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/bot-na-len-i-hlopok",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-bot-na-shahtu-dlya-novogo-dvizhka",
+      "name": "ÐÐ¾Ñ Ð½Ð° ÑÐ°ÑÑÑ Ð´Ð»Ñ Ð½Ð¾Ð²Ð¾Ð³Ð¾ Ð´Ð²Ð¸Ð¶ÐºÐ° - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:08.982907+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/bot-na-shahtu-dlya-novogo-dvizhka",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-vinda-95-2",
+      "name": "ÐÐ¸Ð½Ð´Ð° 95  - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:15.979925+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/vinda-95-2",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-dopolnenie-recconect-time-vyhod-po-taymeru",
+      "name": "ÐÐ¾Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¸Ðµ Recconect Time | ÐÑÑÐ¾Ð´ Ð¿Ð¾ ÑÐ°Ð¹Ð¼ÐµÑÑ  - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:10.977431+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/dopolnenie-recconect-time-vyhod-po-taymeru",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-os-ms-dos",
+      "name": "ÐÑ MS-DOS  - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:14.315046+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/os-ms-dos",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-marchuk-autoeat-v1-0-0",
+      "name": "ð¥Marchuk AutoEat v1.0.0 - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:12.984345+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/marchuk-autoeat-v1-0-0",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-simulyator-kamnya-lite",
+      "name": "Ð¡Ð¸Ð¼ÑÐ»ÑÑÐ¾Ñ ÐºÐ°Ð¼Ð½Ñ  Lite  - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:15.317944+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/simulyator-kamnya-lite",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-avtoprohozhdenie-mini-igry-na-inkassatore",
+      "name": "Ð°Ð²ÑÐ¾Ð¿ÑÐ¾ÑÐ¾Ð¶Ð´ÐµÐ½Ð¸Ðµ Ð¼Ð¸Ð½Ð¸-Ð¸Ð³ÑÑ Ð½Ð° Ð¸Ð½ÐºÐ°ÑÑÐ°ÑÐ¾ÑÐµ - Arizona Mods",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-14T15:23:08.647277+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/avtoprohozhdenie-mini-igry-na-inkassatore",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    }
+  ]
 }
