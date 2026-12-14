@@ -99,46 +99,73 @@ def parse_detail(page, url):
         lines = [line.strip() for line in body.splitlines() if line.strip()]
         author = ""
         for i, line in enumerate(lines):
-            if re.match(r"Автор(?: мода| сборки)?\\s*:?\\s*$", line, re.I):
+            if re.match(r"Автор(?: мода| сборки)?\s*:?\s*$", line, re.I):
                 if i + 1 < len(lines):
                     author = lines[i + 1].strip()
                 break
-            match = re.match(r"Автор(?: мода| сборки)?\\s*:\\s*(.+)", line, re.I)
+            match = re.match(r"Автор(?: мода| сборки)?\s*:\s*(.+)", line, re.I)
             if match:
                 author = match.group(1).strip()
                 break
         if not author:
             author = "Автор указан на ARZMOD"
-        version_match = re.search(r"Версия\\s*([0-9][A-Za-z0-9._+-]*)", body, re.I)
-        version = version_match.group(1) if version_match else "Последняя"
+        version_match = re.search(r"Версия\s*([0-9][A-Za-z0-9._+-]*)", body, re.I)
+        date_match = re.search(
+            r"(?:Обновлено|Обновл[её]но|Дата обновления|Изменено)\s*:?\s*(\d{1,2}[./-]\d{1,2}[./-]\d{2,4}(?:\s+\d{1,2}:\d{2})?)",
+            body, re.I
+        )
+        version = version_match.group(1) if version_match else (date_match.group(1) if date_match else "Последняя")
         description = ""
         for i, line in enumerate(lines):
             if line.lower().rstrip(":") == "описание":
                 description = " ".join(lines[i + 1:i + 8]).strip()
                 break
-        links = page.locator("a[href]").evaluate_all(
-            "els => els.map(a => ({href:a.href, text:(a.innerText||a.textContent||'').trim()}))"
+        captured_downloads = []
+        def capture_response(response):
+            try:
+                headers = response.headers
+                disposition = headers.get("content-disposition", "").lower()
+                content_type = headers.get("content-type", "").lower()
+                if response.status == 200 and (
+                    "attachment" in disposition or
+                    any(token in content_type for token in ("application/zip", "application/x-rar", "application/octet-stream"))
+                ):
+                    if response.url.startswith("https://"):
+                        captured_downloads.append(response.url)
+            except Exception:
+                pass
+        page.on("response", capture_response)
+
+        elements = page.locator("a[href],button,[role=button]").evaluate_all(
+            "els => els.map(a => ({href:a.href||a.getAttribute('href')||'', text:(a.innerText||a.textContent||'').trim(), "
+            "onclick:a.getAttribute('onclick')||'', dataUrl:a.getAttribute('data-url')||a.getAttribute('data-href')||''}))"
         )
         download = None
-        for link in links:
-            href = link.get("href") or ""
-            label = (link.get("text") or "").lower()
+        for element in elements:
+            href = element.get("href") or element.get("dataUrl") or ""
+            label = (element.get("text") or "").lower()
             parsed = urlparse(href)
-            if parsed.scheme == "https" and href.rstrip("/") != url.rstrip("/") and (
+            if href.startswith("https://") and href.rstrip("/") != url.rstrip("/") and (
                 "скачать" in label or "download" in label or "/download/" in parsed.path.lower()
                 or parsed.path.lower().endswith((".lua", ".zip", ".rar", ".7z", ".apk", ".cleo", ".txt"))
             ) and "/login" not in href.lower():
                 download = href
                 break
+
         if not download:
             control = page.get_by_role("button", name=re.compile("скачать|download", re.I)).first
             if control.count():
                 try:
-                    with page.expect_download(timeout=2500) as pending:
-                        control.click(timeout=2000)
+                    with page.expect_download(timeout=5000) as pending:
+                        control.click(timeout=2500)
                     download = pending.value.url
                 except Exception:
-                    pass
+                    page.wait_for_timeout(1200)
+                if not download and page.url.startswith("https://") and page.url.rstrip("/") != url.rstrip("/"):
+                    download = page.url
+                if not download and captured_downloads:
+                    download = captured_downloads[-1]
+        page.remove_listener("response", capture_response)
         category = "Сборки" if "/modpack/" in urlparse(url).path else "Скрипты"
         if any(word in body.lower() for word in ("визуал", "интерфейс")):
             category = "Интерфейс"
@@ -158,6 +185,7 @@ def parse_detail(page, url):
                 "type": "external",
                 "listingUrl": url,
                 **({"downloadUrl": download} if download and urlparse(download).scheme == "https" else {}),
+                **({"fileName": urlparse(download).path.rstrip("/").split("/")[-1]} if download and urlparse(download).path.rstrip("/").split("/")[-1] else {}),
                 "publisher": "ARZMOD",
                 "syncMode": "public-page"
             }
@@ -183,11 +211,13 @@ def main():
         results = []
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
-            page = browser.new_page()
+            context = browser.new_context(accept_downloads=True)
+            page = context.new_page()
             for url in chunk:
                 item = parse_detail(page, url)
                 if item:
                     results.append(item)
+            context.close()
             browser.close()
         return results
 
@@ -200,6 +230,18 @@ def main():
     if not imported:
         raise RuntimeError("No detail pages parsed; catalog unchanged.")
     for item in imported:
+        previous = existing.get(item["id"])
+        if previous:
+            old_source = previous.get("source", {})
+            new_source = item.get("source", {})
+            compared = ("name", "description", "author", "version", "category")
+            same_metadata = all(previous.get(key) == item.get(key) for key in compared) and (
+                old_source.get("downloadUrl") == new_source.get("downloadUrl")
+            )
+            if same_metadata:
+                item["updatedAt"] = previous.get("updatedAt", item["updatedAt"])
+            else:
+                item["updatedAt"] = datetime.now(timezone.utc).isoformat()
         existing[item["id"]] = item
 
     merged = sorted(existing.values(), key=lambda item: (item.get("category", ""), item.get("name", "").lower()))
