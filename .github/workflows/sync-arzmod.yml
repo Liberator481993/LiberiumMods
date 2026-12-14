@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: arzmod-catalog-sync-v3
+  group: arzmod-catalog-sync-v4
   cancel-in-progress: false
 
 jobs:
@@ -25,9 +25,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install lightweight scraper
+      - name: Install listing browser and HTTP parser
         run: |
-          pip install requests beautifulsoup4
+          pip install playwright requests beautifulsoup4
+          playwright install --with-deps chromium
       - name: Refresh public catalog entries
         run: python scripts/sync_arzmod.py
       - name: Commit catalog changes
