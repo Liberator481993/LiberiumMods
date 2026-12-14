@@ -25,6 +25,7 @@
               "type": { "enum": ["liberium", "external"] },
               "repository": { "type": "string" }, "filePath": { "type": "string" },
               "downloadUrl": { "type": "string", "format": "uri" },
+              "fileName": { "type": "string" },
               "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
               "listingUrl": { "type": "string", "format": "uri" },
               "publisher": { "type": "string" },
