@@ -78,7 +78,8 @@ def parse_detail(browser, url):
         body = read_text(page)
         lines = [line.strip() for line in body.splitlines() if line.strip()]
         author = line_after(lines, r"Автор(?: мода| сборки)?\s*:")
-        version = line_after(lines, r"Версия\s*")
+        version_match = re.search(r"Версия\s*([0-9][A-Za-z0-9._+-]*)", body, re.I)
+        version = version_match.group(1) if version_match else ""
         description = ""
         for i, line in enumerate(lines):
             if line.lower() in {"описание", "описание:"}:
