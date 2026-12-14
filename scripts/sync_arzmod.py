@@ -71,9 +71,9 @@ def line_after(lines, pattern):
 def parse_detail(browser, url):
     page = browser.new_page()
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=45000)
-        page.wait_for_timeout(1200)
-        title = page.locator("h1").first.inner_text(timeout=5000).strip()
+        page.goto(url, wait_until="domcontentloaded", timeout=18000)
+        page.wait_for_timeout(700)
+        title = page.locator("h1").first.inner_text(timeout=3500).strip()
         body = read_text(page)
         lines = [line.strip() for line in body.splitlines() if line.strip()]
         author = line_after(lines, r"Автор(?: мода| сборки)?\s*:")
@@ -89,6 +89,16 @@ def parse_detail(browser, url):
         elif any(x in body.lower() for x in ("визуал", "интерфейс")):
             category = "Интерфейс"
         download = extract_download_url(page, url)
+        if not download:
+            # Some public mod pages use a JavaScript download button instead of an anchor.
+            button = page.get_by_role("button", name=re.compile("скачать|download", re.I)).first
+            if button.count():
+                try:
+                    with page.expect_download(timeout=5000) as pending:
+                        button.click(timeout=3000)
+                    download = clean_url(pending.value.url, url)
+                except Exception:
+                    pass
         return {
             "id": "arzmod-" + url.rstrip("/").split("/")[-1].lower(),
             "name": title or "Мод ARZMOD",
@@ -125,8 +135,8 @@ def collect_listing_urls(page, start_url):
             continue
         visited.add(current)
         try:
-            page.goto(current, wait_until="domcontentloaded", timeout=45000)
-            page.wait_for_timeout(1800)
+            page.goto(current, wait_until="domcontentloaded", timeout=18000)
+            page.wait_for_timeout(900)
             for item in page_links(page):
                 href = clean_url(item.get("href"), current)
                 if not href:
@@ -162,7 +172,7 @@ def main():
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         page = browser.new_page()
-        page.goto(LISTING, wait_until="domcontentloaded", timeout=45000)
+        page.goto(LISTING, wait_until="domcontentloaded", timeout=18000)
         page.wait_for_timeout(2500)
         urls = collect_listing_urls(page, LISTING)
         print(f"Found {len(urls)} public ARZMOD detail pages")
