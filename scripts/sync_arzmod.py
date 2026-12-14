@@ -179,17 +179,23 @@ def main():
     if not urls:
         raise RuntimeError("No public ARZMOD detail pages discovered; catalog unchanged.")
 
+    def scrape_chunk(chunk):
+        results = []
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            page = browser.new_page()
+            for url in chunk:
+                item = parse_detail(page, url)
+                if item:
+                    results.append(item)
+            browser.close()
+        return results
+
+    chunks = [urls[index::6] for index in range(6)]
     imported = []
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True)
-        detail_page = browser.new_page()
-        for index, url in enumerate(urls, 1):
-            item = parse_detail(detail_page, url)
-            if item:
-                imported.append(item)
-            if index % 10 == 0:
-                print(f"Processed {index}/{len(urls)} detail pages")
-        browser.close()
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        for batch in executor.map(scrape_chunk, chunks):
+            imported.extend(batch)
 
     if not imported:
         raise RuntimeError("No detail pages parsed; catalog unchanged.")
