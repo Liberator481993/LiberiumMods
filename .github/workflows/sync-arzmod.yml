@@ -25,11 +25,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install browser scraper
+      - name: Install lightweight scraper
         run: |
           python -m pip install --upgrade pip
-          pip install playwright
-          playwright install --with-deps chromium
+          pip install requests beautifulsoup4
       - name: Refresh public catalog entries
         run: python scripts/sync_arzmod.py
       - name: Commit catalog changes
