@@ -7,6 +7,7 @@ never mirrored into this repository; download URLs continue to point to ARZMOD.
 import json
 import os
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlparse, urlunparse, parse_qsl, urlencode
 
@@ -173,17 +174,27 @@ def main():
         browser = playwright.chromium.launch(headless=True)
         page = browser.new_page()
         page.goto(LISTING, wait_until="domcontentloaded", timeout=18000)
-        page.wait_for_timeout(2500)
+        page.wait_for_timeout(900)
         urls = collect_listing_urls(page, LISTING)
-        print(f"Found {len(urls)} public ARZMOD detail pages")
-        imported = []
-        for index, url in enumerate(urls, 1):
-            item = parse_detail(browser, url)
-            if item:
-                imported.append(item)
-            if index % 20 == 0:
-                print(f"Processed {index}/{len(urls)}")
         browser.close()
+
+    print(f"Found {len(urls)} public ARZMOD detail pages")
+    def scrape_chunk(chunk):
+        results = []
+        with sync_playwright() as worker_playwright:
+            worker_browser = worker_playwright.chromium.launch(headless=True)
+            for url in chunk:
+                item = parse_detail(worker_browser, url)
+                if item:
+                    results.append(item)
+            worker_browser.close()
+        return results
+
+    chunks = [urls[index::4] for index in range(4)]
+    imported = []
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        for batch in executor.map(scrape_chunk, chunks):
+            imported.extend(batch)
 
     merged = list(existing.values()) + imported
     merged.sort(key=lambda x: (x.get("category", ""), x.get("name", "").lower()))
