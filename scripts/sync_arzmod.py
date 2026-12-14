@@ -139,6 +139,22 @@ def collect_listing_urls(page, start_url):
         try:
             page.goto(current, wait_until="domcontentloaded", timeout=18000)
             page.wait_for_timeout(900)
+            # Some ARZMOD builds reveal additional entries through infinite scroll or a
+            # "load more" button instead of numbered pagination.
+            for _ in range(12):
+                before = page.locator('a[href*="/mod/"]').count()
+                page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                page.wait_for_timeout(500)
+                more = page.get_by_role("button", name=re.compile("ещё|еще|загрузить|показать|more", re.I)).first
+                if more.count():
+                    try:
+                        more.click(timeout=2000)
+                        page.wait_for_timeout(700)
+                    except Exception:
+                        pass
+                after = page.locator('a[href*="/mod/"]').count()
+                if after <= before and not more.count():
+                    break
             for item in page_links(page):
                 href = clean_url(item.get("href"), current)
                 if not href:
