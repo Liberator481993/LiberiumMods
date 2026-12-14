@@ -57,12 +57,21 @@ def collect_pages_and_mods():
             try:
                 page.goto(current, wait_until="domcontentloaded", timeout=25000)
                 page.wait_for_timeout(1200)
-                for _ in range(10):
+                stable_rounds = 0
+                for _ in range(16):
                     before = page.locator('a[href*="/mod/"], a[href*="/modpack/"]').count()
-                    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                    page.wait_for_timeout(350)
+                    more = page.get_by_role("button", name=re.compile("ещё|еще|загрузить|показать|more", re.I)).first
+                    if more.count():
+                        try:
+                            more.click(timeout=1800)
+                        except Exception:
+                            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                    else:
+                        page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                    page.wait_for_timeout(850)
                     after = page.locator('a[href*="/mod/"], a[href*="/modpack/"]').count()
-                    if after <= before:
+                    stable_rounds = stable_rounds + 1 if after <= before else 0
+                    if stable_rounds >= 3:
                         break
                 anchors = page.locator("a[href]").evaluate_all(
                     "els => els.map(a => ({href:a.href, text:(a.innerText||a.textContent||'').trim()}))"
