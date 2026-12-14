@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Liberium Mods Catalog",
+  "type": "object",
+  "required": ["schemaVersion", "catalogVersion", "updatedAt", "items"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "catalogVersion": { "type": "integer", "minimum": 1 },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "category", "author", "version", "source", "enabled"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+          "name": { "type": "string" }, "description": { "type": "string" },
+          "category": { "type": "string" }, "author": { "type": "string" },
+          "version": { "type": "string" }, "game": { "type": "string" },
+          "loader": { "type": "string" }, "updatedAt": { "type": "string", "format": "date-time" },
+          "enabled": { "type": "boolean" },
+          "source": {
+            "type": "object", "required": ["type"],
+            "properties": {
+              "type": { "enum": ["liberium", "external"] },
+              "repository": { "type": "string" }, "filePath": { "type": "string" },
+              "downloadUrl": { "type": "string", "format": "uri" },
+              "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+              "listingUrl": { "type": "string", "format": "uri" },
+              "publisher": { "type": "string" },
+              "syncMode": { "enum": ["manual", "feed", "api", "official"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}
