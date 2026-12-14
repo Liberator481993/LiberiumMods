@@ -100,57 +100,59 @@ def collect_pages_and_mods():
         browser.close()
     return sorted(found)
 
-def extract_download(soup, detail_url):
-    for anchor in soup.select("a[href]"):
-        label = anchor.get_text(" ", strip=True).lower()
-        raw = anchor.get("href")
-        if not raw:
-            continue
-        href = urljoin(detail_url, raw.strip())
-        parsed = urlparse(href)
-        if parsed.scheme != "https" or href.rstrip("/") == detail_url.rstrip("/"):
-            continue
-        path = parsed.path.lower()
-        if "скачать" in label or "download" in label or "/download/" in path or path.endswith((".lua", ".zip", ".rar", ".7z", ".apk", ".cleo", ".txt")):
-            if "/login" not in href.lower():
-                return href
-    return None
-
-
-def parse_detail(url):
+def parse_detail(page, url):
     try:
-        final_url, html = get(url)
-        soup = BeautifulSoup(html, "html.parser")
-        title_node = soup.find("h1")
-        title = title_node.get_text(" ", strip=True) if title_node else ""
-        body = soup.get_text("\n", strip=True)
+        page.goto(url, wait_until="domcontentloaded", timeout=20000)
+        page.wait_for_timeout(450)
+        title = page.locator("h1").first.inner_text(timeout=5000).strip()
+        body = page.locator("body").inner_text(timeout=10000)
         lines = [line.strip() for line in body.splitlines() if line.strip()]
-
         author = ""
         for i, line in enumerate(lines):
-            if re.match(r"Автор(?: мода| сборки)?\s*:?\s*$", line, re.I):
+            if re.match(r"Автор(?: мода| сборки)?\\s*:?\\s*$", line, re.I):
                 if i + 1 < len(lines):
                     author = lines[i + 1].strip()
                 break
-            if re.match(r"Автор(?: мода| сборки)?\s*:\s*.+", line, re.I):
-                author = re.sub(r"^Автор(?: мода| сборки)?\s*:", "", line, flags=re.I).strip()
+            match = re.match(r"Автор(?: мода| сборки)?\\s*:\\s*(.+)", line, re.I)
+            if match:
+                author = match.group(1).strip()
                 break
         if not author:
-            match = re.search(r"Автор(?: мода| сборки)?\s*:?\s*([^\n]+)", body, re.I)
-            author = match.group(1).strip() if match else "Автор указан на ARZMOD"
-
-        version_match = re.search(r"Версия\s*([0-9][A-Za-z0-9._+-]*)", body, re.I)
+            author = "Автор указан на ARZMOD"
+        version_match = re.search(r"Версия\\s*([0-9][A-Za-z0-9._+-]*)", body, re.I)
         version = version_match.group(1) if version_match else "Последняя"
         description = ""
         for i, line in enumerate(lines):
             if line.lower().rstrip(":") == "описание":
                 description = " ".join(lines[i + 1:i + 8]).strip()
                 break
-        category = "Сборки" if "/modpack/" in urlparse(final_url).path else "Скрипты"
+        links = page.locator("a[href]").evaluate_all(
+            "els => els.map(a => ({href:a.href, text:(a.innerText||a.textContent||'').trim()}))"
+        )
+        download = None
+        for link in links:
+            href = link.get("href") or ""
+            label = (link.get("text") or "").lower()
+            parsed = urlparse(href)
+            if parsed.scheme == "https" and href.rstrip("/") != url.rstrip("/") and (
+                "скачать" in label or "download" in label or "/download/" in parsed.path.lower()
+                or parsed.path.lower().endswith((".lua", ".zip", ".rar", ".7z", ".apk", ".cleo", ".txt"))
+            ) and "/login" not in href.lower():
+                download = href
+                break
+        if not download:
+            control = page.get_by_role("button", name=re.compile("скачать|download", re.I)).first
+            if control.count():
+                try:
+                    with page.expect_download(timeout=2500) as pending:
+                        control.click(timeout=2000)
+                    download = pending.value.url
+                except Exception:
+                    pass
+        category = "Сборки" if "/modpack/" in urlparse(url).path else "Скрипты"
         if any(word in body.lower() for word in ("визуал", "интерфейс")):
             category = "Интерфейс"
-        download = extract_download(soup, final_url)
-        slug = urlparse(final_url).path.rstrip("/").split("/")[-1].lower()
+        slug = urlparse(url).path.rstrip("/").split("/")[-1].lower()
         return {
             "id": "arzmod-" + slug,
             "name": title or "Мод ARZMOD",
@@ -164,8 +166,8 @@ def parse_detail(url):
             "enabled": True,
             "source": {
                 "type": "external",
-                "listingUrl": final_url,
-                **({"downloadUrl": download} if download else {}),
+                "listingUrl": url,
+                **({"downloadUrl": download} if download and urlparse(download).scheme == "https" else {}),
                 "publisher": "ARZMOD",
                 "syncMode": "public-page"
             }
@@ -173,7 +175,6 @@ def parse_detail(url):
     except Exception as exc:
         print(f"SKIP {url}: {exc}")
         return None
-
 
 def main():
     try:
@@ -189,12 +190,16 @@ def main():
         raise RuntimeError("No public ARZMOD detail pages discovered; catalog unchanged.")
 
     imported = []
-    with ThreadPoolExecutor(max_workers=12) as executor:
-        futures = [executor.submit(parse_detail, url) for url in urls]
-        for future in as_completed(futures):
-            item = future.result()
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        detail_page = browser.new_page()
+        for index, url in enumerate(urls, 1):
+            item = parse_detail(detail_page, url)
             if item:
                 imported.append(item)
+            if index % 10 == 0:
+                print(f"Processed {index}/{len(urls)} detail pages")
+        browser.close()
 
     if not imported:
         raise RuntimeError("No detail pages parsed; catalog unchanged.")
