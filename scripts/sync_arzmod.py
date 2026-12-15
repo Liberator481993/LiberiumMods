@@ -297,7 +297,7 @@ def main():
             source.pop("fileName", None)
     with open(CATALOG, "w", encoding="utf-8") as handle:
         json.dump(old, handle, ensure_ascii=False, indent=2)
-        handle.write("\\n")
+        handle.write("\n")
     direct = sum(bool(item.get("source", {}).get("downloadUrl")) for item in merged)
     print(f"Catalog updated: {len(imported)} ARZMOD entries; {direct} verified Lua/TXT download candidates; {len(merged)-direct} entries without direct files; total {len(merged)}")
 
