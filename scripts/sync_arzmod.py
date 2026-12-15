@@ -20,6 +20,23 @@ HEADERS = {
 }
 TIMEOUT = 15
 MAX_LISTING_PAGES = 30
+SCRIPT_EXTENSIONS = {".lua", ".txt"}
+AD_HOST_MARKERS = ("googlesyndication", "doubleclick", "googleadservices", "googletagmanager", "google-analytics", "pagead")
+
+
+def valid_script_download(value, suggested_filename=""):
+    """Accept only HTTPS links that resolve to an actual Lua/TXT download candidate."""
+    if not value or not value.startswith("https://"):
+        return False
+    parsed = urlparse(value)
+    host = (parsed.hostname or "").lower()
+    if any(marker in host for marker in AD_HOST_MARKERS):
+        return False
+    filename = suggested_filename or parsed.path.rsplit("/", 1)[-1]
+    extension = "." + filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    if extension not in SCRIPT_EXTENSIONS:
+        return False
+    return True
 
 
 def normalize_url(value, base):
@@ -120,18 +137,19 @@ def parse_detail(page, url):
             if line.lower().rstrip(":") == "описание":
                 description = " ".join(lines[i + 1:i + 8]).strip()
                 break
+        download_filename = ""
         captured_downloads = []
         def capture_response(response):
             try:
                 headers = response.headers
-                disposition = headers.get("content-disposition", "").lower()
+                disposition = headers.get("content-disposition", "")
                 content_type = headers.get("content-type", "").lower()
-                if response.status == 200 and (
-                    "attachment" in disposition or
-                    any(token in content_type for token in ("application/zip", "application/x-rar", "application/octet-stream"))
-                ):
-                    if response.url.startswith("https://"):
-                        captured_downloads.append(response.url)
+                filename_match = re.search(r'filename\*?=(?:UTF-8\'\')?["\']?([^;"\']+)', disposition, re.I)
+                suggested = filename_match.group(1).strip() if filename_match else ""
+                if response.status == 200 and "attachment" in disposition.lower() and (
+                    "javascript" not in content_type and "html" not in content_type and "json" not in content_type
+                ) and valid_script_download(response.url, suggested):
+                    captured_downloads.append((response.url, suggested))
             except Exception:
                 pass
         page.on("response", capture_response)
@@ -146,9 +164,8 @@ def parse_detail(page, url):
             label = (element.get("text") or "").lower()
             parsed = urlparse(href)
             if href.startswith("https://") and href.rstrip("/") != url.rstrip("/") and (
-                "скачать" in label or "download" in label or "/download/" in parsed.path.lower()
-                or parsed.path.lower().endswith((".lua", ".zip", ".rar", ".7z", ".apk", ".cleo", ".txt"))
-            ) and "/login" not in href.lower():
+                "скачать" in label or "download" in label
+            ) and "/login" not in href.lower() and valid_script_download(href):
                 download = href
                 break
 
@@ -160,7 +177,12 @@ def parse_detail(page, url):
                 try:
                     with page.expect_download(timeout=4500) as pending:
                         control.click(timeout=2000)
-                    download = pending.value.url
+                    downloaded = pending.value
+                    candidate = downloaded.url
+                    suggested = downloaded.suggested_filename
+                    if valid_script_download(candidate, suggested):
+                        download = candidate
+                        download_filename = suggested
                 except Exception:
                     try:
                         with page.expect_popup(timeout=1800) as popup_info:
@@ -174,7 +196,8 @@ def parse_detail(page, url):
                 if not download and page.url.startswith("https://") and page.url.rstrip("/") != url.rstrip("/"):
                     download = page.url
                 if not download and captured_downloads:
-                    download = captured_downloads[-1]
+                    download, captured_name = captured_downloads[-1]
+                    download_filename = captured_name
         page.remove_listener("response", capture_response)
         category = "Сборки" if "/modpack/" in urlparse(url).path else "Скрипты"
         if any(word in body.lower() for word in ("визуал", "интерфейс")):
@@ -195,7 +218,7 @@ def parse_detail(page, url):
                 "type": "external",
                 "listingUrl": url,
                 **({"downloadUrl": download} if download and urlparse(download).scheme == "https" else {}),
-                **({"fileName": urlparse(download).path.rstrip("/").split("/")[-1]} if download and urlparse(download).path.rstrip("/").split("/")[-1] else {}),
+                **({"fileName": download_filename or urlparse(download).path.rstrip("/").split("/")[-1]} if download and (download_filename or urlparse(download).path.rstrip("/").split("/")[-1]) else {}),
                 "publisher": "ARZMOD",
                 "syncMode": "public-page"
             }
@@ -264,7 +287,19 @@ def main():
         handle.write("\n")
 
     direct = sum(bool(item.get("source", {}).get("downloadUrl")) for item in imported)
-    print(f"Catalog updated: {len(imported)} ARZMOD entries; {direct} direct download URLs; {len(imported)-direct} publisher-page fallback entries; total {len(merged)}")
+    # Clean legacy false positives (ad JavaScript, HTML pages, and unsupported formats)
+    # from the merged catalog as well, not only from newly scraped entries.
+    for item in merged:
+        source = item.get("source", {})
+        candidate = source.get("downloadUrl")
+        if candidate and not valid_script_download(candidate, source.get("fileName", "")):
+            source.pop("downloadUrl", None)
+            source.pop("fileName", None)
+    with open(CATALOG, "w", encoding="utf-8") as handle:
+        json.dump(old, handle, ensure_ascii=False, indent=2)
+        handle.write("\\n")
+    direct = sum(bool(item.get("source", {}).get("downloadUrl")) for item in merged)
+    print(f"Catalog updated: {len(imported)} ARZMOD entries; {direct} verified Lua/TXT download candidates; {len(merged)-direct} entries without direct files; total {len(merged)}")
 
 
 if __name__ == "__main__":
