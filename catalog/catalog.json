@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 6,
-  "updatedAt": "2026-12-14T15:44:19.813349+00:00",
+  "catalogVersion": 7,
+  "updatedAt": "2026-12-15T00:00:00Z",
   "items": [
     {
       "id": "arzmod-action-buttons",
@@ -17,8 +17,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/action-buttons",
-        "downloadUrl": "https://pagead2.googlesyndication.com/pagead/js/rum.js?fcd=true",
-        "fileName": "rum.js",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -127,8 +125,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/chatcopy-logv2",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -147,8 +143,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/click-warp",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -203,8 +197,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/greenzone",
-        "downloadUrl": "https://pagead2.googlesyndication.com/pagead/osd.js?fcd=true",
-        "fileName": "osd.js",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -385,8 +377,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/bot-na-shahtu-dlya-novogo-dvizhka",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -495,8 +485,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/marchuk-autoeat-v1-0-0",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -533,8 +521,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/modpack/zamenka-na-skin-venoma",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1048/7d5d46dad3ab2f90498e1f8c17edd19a4a18c2cfebdf3b041b99cd8164b22834.zip",
-        "fileName": "7d5d46dad3ab2f90498e1f8c17edd19a4a18c2cfebdf3b041b99cd8164b22834.zip",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -625,8 +611,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/modpack/zamenki-na-skin-s-w-a-t-id-285",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1048/dcb815f63802e0e3ca551baf83344731c7b8b5c75fecd836aa76ca5550fab71d.zip",
-        "fileName": "dcb815f63802e0e3ca551baf83344731c7b8b5c75fecd836aa76ca5550fab71d.zip",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -771,8 +755,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/aimbot-neomloader",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -791,8 +773,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/airbrake",
-        "downloadUrl": "https://pagead2.googlesyndication.com/pagead/show_companion_ad.js?fcd=true",
-        "fileName": "show_companion_ad.js",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -811,8 +791,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/anti-dm",
-        "downloadUrl": "https://pagead2.googlesyndication.com/pagead/osd.js?fcd=true",
-        "fileName": "osd.js",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -849,8 +827,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/anti-rvanka-arzfun",
-        "downloadUrl": "https://pagead2.googlesyndication.com/pagead/show_companion_ad.js?fcd=true",
-        "fileName": "show_companion_ad.js",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -977,8 +953,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/autoflip-avtomaticheskiy-domkrat",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1053,8 +1027,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/autostyle-2",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1091,8 +1063,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/bettergps",
-        "downloadUrl": "https://pagead2.googlesyndication.com/pagead/js/rum.js?fcd=true",
-        "fileName": "rum.js",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1111,8 +1081,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/blocknotifications",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1203,8 +1171,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/cam-hack-v5",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1277,8 +1243,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/chat-mentiosv2-lua",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1297,8 +1261,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/chatcolor",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1317,8 +1279,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/connect-tools",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1355,8 +1315,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/damage-informer",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1825,8 +1783,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/avtomaticheskiy-beg",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1845,8 +1801,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/avtoprohozhdenie-mini-igry-na-inkassatore",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1919,8 +1873,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/bot-na-lesopilku",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1957,8 +1909,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/giroskop",
-        "downloadUrl": "https://googleads.g.doubleclick.net/pagead/id",
-        "fileName": "id",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
