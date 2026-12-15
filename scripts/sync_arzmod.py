@@ -30,7 +30,11 @@ def valid_script_download(value, suggested_filename=""):
         return False
     parsed = urlparse(value)
     host = (parsed.hostname or "").lower()
-    if any(marker in host for marker in AD_HOST_MARKERS):
+    trusted_host = host in {
+        "app.arzmod.com", "raw.githubusercontent.com", "github.com",
+        "githubusercontent.com", "cdn.jsdelivr.net",
+    } or host.endswith(".githubusercontent.com")
+    if not trusted_host or any(marker in host for marker in AD_HOST_MARKERS):
         return False
     filename = suggested_filename or parsed.path.rsplit("/", 1)[-1]
     extension = "." + filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
