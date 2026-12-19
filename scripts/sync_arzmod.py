@@ -154,7 +154,7 @@ def parse_detail(page, url):
                     "attachment" in disposition.lower()
                     or "octet-stream" in content_type
                     or "x-lua" in content_type
-                    or bool(re.search(r"\\.(lua|txt)(?:$|[?#])", response.url, re.I))
+                    or bool(re.search(r"\.(lua|txt)(?:$|[?#])", response.url, re.I))
                 )
                 if response.status == 200 and is_script_response and (
                     "javascript" not in content_type and "html" not in content_type and "json" not in content_type
