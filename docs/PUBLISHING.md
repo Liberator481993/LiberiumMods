@@ -1,6 +1,7 @@
 # Publishing and updating scripts
 
 ## First-party Liberium script
+Use `source.type: liberium` for personal scripts. Use `source.type: system` only for launcher or Script Manager integration utilities; system entries are shown in the separate tools section and do not populate the personal scripts section.
 - Store the source file under `scripts/<category>/<slug>/`.
 - Use a stable lowercase `id` in the catalog.
 - Set `source.type` to `liberium`.
