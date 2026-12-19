@@ -108,7 +108,13 @@ function render(){
   if(item.source&&item.source.listingUrl){const link=document.createElement('button');link.className='btn secondary';link.textContent='Страница';link.onclick=()=>{location.href=item.source.listingUrl;};actions.appendChild(link);}
   if(isInstalled){const del=document.createElement('button');del.className='btn danger';del.textContent='Удалить';del.onclick=()=>send({action:'removeFile',name:file,type:'mod',zip:false});actions.appendChild(del);}
   if(!can){main.textContent='Нет прямого файла';main.disabled=true;}
-  card.append(tags,title,author,desc,ver,actions);list.appendChild(card);
+  card.append(tags,title,author,desc,ver,actions);
+  if(tasks[file]==='busy'){
+   const p=progressByFile[file]||{progress:0,stage:'prepare'};
+   const bar=document.createElement('div');bar.className='progress';const fill=document.createElement('i');fill.style.width=Math.max(0,Math.min(100,Number(p.progress)||0))+'%';bar.appendChild(fill);
+   const label=document.createElement('div');label.className='version';label.textContent=(p.stage==='loading'?'Загрузка':'Подготовка')+' · '+Math.round(Number(p.progress)||0)+'%';card.append(bar,label);
+  }
+  list.appendChild(card);
  });
 }
 document.getElementById('search').addEventListener('input',render);
@@ -117,10 +123,9 @@ window.app={
  webInitialize:function(){bridgeReady=true;setStatus('Script Manager подключён',true);loadCatalog();},
  scriptVersion:function(v){versionNum=v;document.getElementById('loaderVersion').textContent='Script Manager '+v;},
  onDownloadProgress:function(task,stage,filename,progress){
-  const found=catalog.find(x=>safeName(x)===filename);
-  if(stage==='completed'){installed[filename]=true;delete tasks[filename];}
-  else if(stage==='error'||stage==='cancelled'){delete tasks[filename];}
-  else{tasks[filename]='busy';}
+  if(stage==='completed'){installed[filename]=true;delete tasks[filename];delete progressByFile[filename];}
+  else if(stage==='error'||stage==='cancelled'){delete tasks[filename];delete progressByFile[filename];}
+  else{tasks[filename]='busy';progressByFile[filename]={stage:stage,progress:Number(progress)||0};}
   render();
   if(stage==='error')setStatus('Ошибка загрузки',false);
   if(stage==='completed')setStatus('Установлено в NeoMloader',true);
