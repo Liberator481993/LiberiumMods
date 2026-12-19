@@ -1,0 +1,30 @@
+name: Validate Liberium Mods
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Print system installer checksum
+        run: sha256sum scripts/tools/LiberiumStore_Installer.lua
+      - name: Validate catalog and first-party checksums
+        run: python3 scripts/validate_catalog.py
+      - name: Validate Python catalog tools
+        run: python3 -m py_compile scripts/sync_arzmod.py scripts/validate_catalog.py scripts/validate_store.py
+      - name: Validate in-game store JavaScript
+        run: python3 scripts/validate_store.py
+      - name: Install Lua 5.1 parser
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.1
+      - name: Validate integration installer Lua syntax
+        run: luac5.1 -p scripts/tools/LiberiumStore_Installer.lua

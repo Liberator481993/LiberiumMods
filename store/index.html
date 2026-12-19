@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090b16">
+<title>Liberium Mods</title>
+<style>
+:root{color-scheme:dark;--bg:#090b16;--panel:#111629;--panel2:#171e34;--line:#283452;--text:#edf1ff;--muted:#9ba8c7;--violet:#a070ff;--cyan:#49daff;--green:#57e7ae;--red:#ff778e}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,Roboto,sans-serif}
+body{overflow:auto;background:radial-gradient(ellipse at 10% 0%,#1d1740 0,transparent 42%),var(--bg)}
+main{max-width:980px;margin:0 auto;padding:16px 13px 36px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 16px}
+.brand{font-weight:900;letter-spacing:1.6px;font-size:19px}.brand span{color:var(--cyan)}
+.sub{color:var(--muted);font-size:11px;margin-top:3px}
+.status{border:1px solid var(--line);border-radius:20px;padding:7px 10px;color:var(--green);font-size:11px;white-space:nowrap}
+.hero{padding:16px;border:1px solid #34365b;border-radius:17px;background:linear-gradient(120deg,#211b43,#111a2c 65%,#102638);box-shadow:0 12px 30px #0005;margin-bottom:13px}
+.hero h1{font-size:20px;margin:0 0 5px}.hero p{color:#b8c5e2;margin:0;font-size:12px;line-height:1.5}
+.controls{display:grid;grid-template-columns:1fr;gap:9px;margin:12px 0}
+input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#0d1323;color:var(--text);outline:none;font-size:14px}
+input:focus{border-color:var(--cyan)}
+.categories{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chip{border:1px solid var(--line);border-radius:20px;background:#10172a;color:var(--muted);padding:7px 11px;white-space:nowrap;font-size:11px}.chip.active{background:#302451;border-color:var(--violet);color:#fff}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;padding:3px 2px 10px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tag{font-size:10px;padding:4px 7px;border-radius:7px;background:#262345;color:#c9b8ff}.tag.external{background:#1d293b;color:#9edfff}.tag.cat{background:#202b3d;color:#b8c5df}
+.name{font-size:15px;font-weight:750;margin:0 0 5px;line-height:1.25}.author{font-size:11px;color:var(--muted);margin-bottom:8px}.desc{font-size:12px;line-height:1.45;color:#c3cce0;max-height:76px;overflow:auto;white-space:pre-wrap}
+.version{font-size:10px;color:var(--muted);margin-top:8px}
+.actions{display:flex;gap:7px;margin-top:12px}.btn{border:0;border-radius:9px;padding:10px 12px;font-weight:700;font-size:12px;flex:1;background:linear-gradient(100deg,#8755e8,#5a77e8);color:white}.btn:disabled{opacity:.42}.btn.secondary{background:#202a40;color:#d4def3;border:1px solid #354461}.btn.danger{background:#432333;color:#ffc2cb;border:1px solid #74374c}
+.note{padding:15px;text-align:center;color:var(--muted);font-size:12px}.progress{height:4px;background:#28324a;border-radius:8px;overflow:hidden;margin-top:8px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+footer{text-align:center;color:#677493;font-size:10px;padding:20px 0 5px}
+@media(min-width:650px){main{padding:20px}.controls{grid-template-columns:1fr 170px}.hero{padding:20px}.hero h1{font-size:23px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><div class="brand">LIBERIUM <span>MODS</span></div><div class="sub">Личный магазин скриптов для Arizona Mobile · NeoMloader</div></div>
+ <div class="status" id="bridgeStatus">Подключение…</div>
+</header>
+<section class="hero"><h1>Скрипты прямо в игре</h1><p>Один каталог для Liberium Launcher и игрового Script Manager. Установка идёт в папку NeoMloader. Собственные скрипты и публичные моды отображаются вместе.</p></section>
+<div class="controls"><input id="search" placeholder="Поиск скрипта или автора"><input id="refresh" type="button" value="Обновить каталог"></div>
+<div class="categories" id="sources"></div>
+<div class="categories" id="categories"></div>
+<div class="meta"><span id="count">Загружаю каталог…</span><span id="loaderVersion"></span></div>
+<div class="list" id="list"></div>
+<div class="note" id="empty" hidden>Ничего не найдено.</div>
+<footer>LIBERIUM MODS · общий каталог лаунчера и NeoMloader</footer>
+</main>
+<script>
+(function(){
+'use strict';
+const CATALOG_URL = new URL('../catalog/catalog.json', location.href).toString();
+const ALLOWED = ['app.arzmod.com','raw.githubusercontent.com','github.com','githubusercontent.com','cdn.jsdelivr.net'];
+let catalog=[], category='Все', sourceFilter='Все источники', installed={}, tasks={}, taskFiles={}, progressByFile={}, bridgeReady=false, nextTask=1, versionNum=null;
+
+function send(payload){ try{ console.log(JSON.stringify(payload)); }catch(e){ setStatus('Ошибка связи',false); } }
+function setStatus(text,ok){ const el=document.getElementById('bridgeStatus'); el.textContent=text; el.style.color=ok?'var(--green)':'var(--red)'; }
+function validUrl(value){
+ try{const u=new URL(value);const h=u.hostname.toLowerCase();return u.protocol==='https:'&&(ALLOWED.includes(h)||h.endsWith('.githubusercontent.com'))&&(/\.(lua|txt)$/i).test(u.pathname);}
+ catch(e){return false;}
+}
+function safeName(item){
+ const src=item.source||{};
+ let candidate=src.fileName||'';
+ if(!candidate&&src.downloadUrl){try{candidate=decodeURIComponent(new URL(src.downloadUrl).pathname.split('/').pop()||'');}catch(e){}}
+ if(!candidate)candidate=(item.id||'liberium-script')+'.lua';
+ candidate=candidate.replace(/[^A-Za-z0-9._ -]/g,'_').replace(/\.\.+/g,'.').replace(/[\\/]/g,'_');
+ if(!/\.(lua|txt)$/i.test(candidate))candidate+='.lua';
+ return candidate.slice(0,110);
+}
+function available(item){return !!(item.source&&item.source.downloadUrl&&validUrl(item.source.downloadUrl)&&safeName(item));}
+function sourceLabel(item){const t=item.source&&item.source.type;return t==='liberium'?'LIBERIUM':t==='system'?'LIBERIUM SYSTEM':'ARZMOD / ВНЕШНИЙ';}
+function shortText(v,n){v=String(v||'');return v.length>n?v.slice(0,n-1)+'…':v;}
+function sendInstalledChecks(){
+ catalog.filter(x=>available(x)).forEach(x=>send({action:'isModInstalled',name:safeName(x),type:'mod'}));
+}
+function loadCatalog(){
+ document.getElementById('count').textContent='Обновляю каталог…';
+ fetch(CATALOG_URL,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+ .then(data=>{if(!data||!Array.isArray(data.items))throw new Error('Неверный формат каталога');catalog=data.items.filter(x=>x&&x.enabled!==false);render();if(bridgeReady)sendInstalledChecks();})
+ .catch(e=>{document.getElementById('count').textContent='Не удалось загрузить каталог: '+e.message;});
+}
+function render(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const cats=['Все',...new Set(catalog.map(x=>x.category).filter(Boolean))].sort((a,b)=>a==='Все'?-1:a.localeCompare(b,'ru'));
+ const catEl=document.getElementById('categories');catEl.innerHTML='';
+ cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(category===c?' active':'');b.textContent=c;b.onclick=()=>{category=c;render();};catEl.appendChild(b);});
+ const sourceEl=document.getElementById('sources');sourceEl.innerHTML='';
+ ['Все источники','Мои (Liberium)','ARZMOD','Инструменты'].forEach(v=>{const b=document.createElement('button');b.className='chip'+(sourceFilter===v?' active':'');b.textContent=v;b.onclick=()=>{sourceFilter=v;render();};sourceEl.appendChild(b);});
+ const filtered=catalog.filter(x=>(category==='Все'||x.category===category)&&(sourceFilter==='Все источники'||(sourceFilter==='Мои (Liberium)'?x.source&&x.source.type==='liberium':sourceFilter==='Инструменты'?x.source&&x.source.type==='system':x.source&&x.source.type==='external'))&&[x.name,x.description,x.author,x.category].some(v=>String(v||'').toLowerCase().includes(q)));
+ const list=document.getElementById('list');list.innerHTML='';
+ document.getElementById('count').textContent=filtered.length+' из '+catalog.length+' скриптов · '+catalog.filter(available).length+' с прямой загрузкой';
+ document.getElementById('empty').hidden=filtered.length!==0;
+ filtered.forEach(item=>{
+  const file=safeName(item), can=available(item), isInstalled=!!installed[file], card=document.createElement('article');card.className='card';
+  const tags=document.createElement('div');tags.className='tags';
+  const src=document.createElement('span');src.className='tag '+(item.source&&item.source.type==='liberium'?'':'external');src.textContent=sourceLabel(item);tags.appendChild(src);
+  if(item.category){const c=document.createElement('span');c.className='tag cat';c.textContent=item.category;tags.appendChild(c);}
+  const title=document.createElement('h2');title.className='name';title.textContent=item.name||item.id;
+  const author=document.createElement('div');author.className='author';author.textContent='Автор: '+(item.author||'не указан');
+  const desc=document.createElement('div');desc.className='desc';desc.textContent=item.description||'Описание отсутствует.';
+  const ver=document.createElement('div');ver.className='version';ver.textContent='Версия '+(item.version||'?')+' · '+(item.loader||'совместимость с NeoMloader не подтверждена');
+  const actions=document.createElement('div');actions.className='actions';
+  const main=document.createElement('button');main.className='btn';main.disabled=!can||!bridgeReady||tasks[file]==='busy';
+  main.textContent=tasks[file]==='busy'?'Загрузка…':isInstalled?'Обновить / переустановить':'Скачать';
+  main.onclick=()=>{const task='lib-'+Date.now()+'-'+(nextTask++);tasks[file]='busy';taskFiles[task]=file;progressByFile[file]={stage:'prepare',progress:0};render();send({action:'downloadFile',name:file,url:item.source.downloadUrl,type:'mod',zip:false,task:task});};
+  actions.appendChild(main);
+  if(tasks[file]==='busy'){const cancel=document.createElement('button');cancel.className='btn secondary';cancel.textContent='Отменить';cancel.onclick=()=>{const task=Object.keys(taskFiles).find(k=>taskFiles[k]===file);if(task)send({action:'cancelTask',task:task});};actions.appendChild(cancel);}
+  if(isInstalled){const del=document.createElement('button');del.className='btn danger';del.textContent='Удалить';del.onclick=()=>send({action:'removeFile',name:file,type:'mod',zip:false});actions.appendChild(del);}
+  if(!can){main.textContent='Нет прямого файла';main.disabled=true;}
+  card.append(tags,title,author,desc,ver,actions);
+  if(tasks[file]==='busy'){
+   const p=progressByFile[file]||{progress:0,stage:'prepare'};
+   const bar=document.createElement('div');bar.className='progress';const fill=document.createElement('i');fill.style.width=Math.max(0,Math.min(100,Number(p.progress)||0))+'%';bar.appendChild(fill);
+   const label=document.createElement('div');label.className='version';label.textContent=(p.stage==='loading'?'Загрузка':'Подготовка')+' · '+Math.round(Number(p.progress)||0)+'%';card.append(bar,label);
+  }
+  list.appendChild(card);
+ });
+}
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('refresh').addEventListener('click',loadCatalog);
+window.app={
+ webInitialize:function(){bridgeReady=true;setStatus('Script Manager подключён',true);loadCatalog();},
+ scriptVersion:function(v){versionNum=v;document.getElementById('loaderVersion').textContent='Script Manager '+v;},
+ onDownloadProgress:function(task,stage,filename,progress){
+  const file=taskFiles[task]||filename;
+  if(stage==='completed'){installed[file]=true;delete tasks[file];delete progressByFile[file];delete taskFiles[task];}
+  else if(stage==='error'||stage==='cancelled'){delete tasks[file];delete progressByFile[file];delete taskFiles[task];}
+  else{tasks[file]='busy';progressByFile[file]={stage:stage,progress:Number(progress)||0};}
+  render();
+  if(stage==='error')setStatus('Ошибка загрузки: '+String(filename||'неизвестно'),false);
+  else if(stage==='cancelled')setStatus('Загрузка отменена',false);
+  else if(stage==='completed')setStatus('Установлено в NeoMloader',true);
+ },
+ onInstallStage:function(stage){setStatus(stage==='loading'?'Скачиваю…':'Устанавливаю…',true);},
+ setFilename:function(name){},
+ setModInstalled:function(name,value,size){installed[name]=!!value;render();},
+ onViewAds:function(){}
+};
+loadCatalog();
+})();
+</script>
+</body>
+</html>

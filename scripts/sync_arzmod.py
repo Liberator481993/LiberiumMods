@@ -150,7 +150,13 @@ def parse_detail(page, url):
                 content_type = headers.get("content-type", "").lower()
                 filename_match = re.search(r'filename\*?=(?:UTF-8\'\')?["\']?([^;"\']+)', disposition, re.I)
                 suggested = filename_match.group(1).strip() if filename_match else ""
-                if response.status == 200 and "attachment" in disposition.lower() and (
+                is_script_response = (
+                    "attachment" in disposition.lower()
+                    or "octet-stream" in content_type
+                    or "x-lua" in content_type
+                    or bool(re.search(r"\.(lua|txt)(?:$|[?#])", response.url, re.I))
+                )
+                if response.status == 200 and is_script_response and (
                     "javascript" not in content_type and "html" not in content_type and "json" not in content_type
                 ) and valid_script_download(response.url, suggested):
                     captured_downloads.append((response.url, suggested))
