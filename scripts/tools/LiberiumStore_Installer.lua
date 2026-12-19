@@ -193,6 +193,26 @@ end
     source, err = replaceOnce(source, oldSuccess, newSuccess)
     if not source then return nil, err end
 
+    local oldCancel = [[
+                          if isTaskCancelled() then
+                            stage = "cancelled"
+                            progress = 0
+                            filename = "Отменено"
+                            notifyUpdate()
+                            return false
+                          end]]
+    local newCancel = [[
+                          if isTaskCancelled() then
+                            os.remove(tempPath)
+                            stage = "cancelled"
+                            progress = 0
+                            filename = "Отменено"
+                            notifyUpdate()
+                            return false
+                          end]]
+    source, err = replaceOnce(source, oldCancel, newCancel)
+    if not source then return nil, err end
+
     local oldError = [[
                           elseif type == "error" then
                             stage = "error"
