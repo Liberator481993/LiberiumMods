@@ -40,7 +40,7 @@ footer{text-align:center;color:#677493;font-size:10px;padding:20px 0 5px}
 </header>
 <section class="hero"><h1>Скрипты прямо в игре</h1><p>Один каталог для Liberium Launcher и игрового Script Manager. Установка идёт в папку NeoMloader. Собственные скрипты и публичные моды отображаются вместе.</p></section>
 <div class="controls"><input id="search" placeholder="Поиск скрипта или автора"><input id="refresh" type="button" value="Обновить каталог"></div>
-<div class="categories" id="categories"></div>
+<div class="categories" id="sources"></div>\n<div class="categories" id="categories"></div>
 <div class="meta"><span id="count">Загружаю каталог…</span><span id="loaderVersion"></span></div>
 <div class="list" id="list"></div>
 <div class="note" id="empty" hidden>Ничего не найдено.</div>
@@ -51,7 +51,7 @@ footer{text-align:center;color:#677493;font-size:10px;padding:20px 0 5px}
 'use strict';
 const CATALOG_URL = new URL('../catalog/catalog.json', location.href).toString();
 const ALLOWED = ['app.arzmod.com','raw.githubusercontent.com','github.com','githubusercontent.com','cdn.jsdelivr.net'];
-let catalog=[], category='Все', installed={}, tasks={}, bridgeReady=false, nextTask=1, versionNum=null;
+let catalog=[], category='Все', sourceFilter='Все источники', installed={}, tasks={}, progressByFile={}, bridgeReady=false, nextTask=1, versionNum=null;
 
 function send(payload){ try{ console.log(JSON.stringify(payload)); }catch(e){ setStatus('Ошибка связи',false); } }
 function setStatus(text,ok){ const el=document.getElementById('bridgeStatus'); el.textContent=text; el.style.color=ok?'var(--green)':'var(--red)'; }
@@ -85,7 +85,9 @@ function render(){
  const cats=['Все',...new Set(catalog.map(x=>x.category).filter(Boolean))].sort((a,b)=>a==='Все'?-1:a.localeCompare(b,'ru'));
  const catEl=document.getElementById('categories');catEl.innerHTML='';
  cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(category===c?' active':'');b.textContent=c;b.onclick=()=>{category=c;render();};catEl.appendChild(b);});
- const filtered=catalog.filter(x=>(category==='Все'||x.category===category)&&[x.name,x.description,x.author,x.category].some(v=>String(v||'').toLowerCase().includes(q)));
+ const sourceEl=document.getElementById('sources');sourceEl.innerHTML='';
+ ['Все источники','Мои (Liberium)','ARZMOD'].forEach(v=>{const b=document.createElement('button');b.className='chip'+(sourceFilter===v?' active':'');b.textContent=v;b.onclick=()=>{sourceFilter=v;render();};sourceEl.appendChild(b);});
+ const filtered=catalog.filter(x=>(category==='Все'||x.category===category)&&(sourceFilter==='Все источники'||(sourceFilter==='Мои (Liberium)'?x.source&&x.source.type==='liberium':x.source&&x.source.type==='external'))&&[x.name,x.description,x.author,x.category].some(v=>String(v||'').toLowerCase().includes(q)));
  const list=document.getElementById('list');list.innerHTML='';
  document.getElementById('count').textContent=filtered.length+' из '+catalog.length+' скриптов · '+catalog.filter(available).length+' с прямой загрузкой';
  document.getElementById('empty').hidden=filtered.length!==0;
