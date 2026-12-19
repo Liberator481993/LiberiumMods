@@ -249,11 +249,9 @@ end
                           end]]
     local newCancel = [[
                           if isTaskCancelled() then
-                            os.remove(tempPath)
                             stage = "cancelled"
                             progress = 0
                             filename = "Отменено"
-                            notifyUpdate()
                             return false
                           end]]
     source, err = replaceOnce(source, oldCancel, newCancel)
@@ -267,7 +265,13 @@ end
     local newError = [[
                           elseif type == "error" then
                             os.remove(tempPath)
-                            stage = "error"
+                            if isTaskCancelled() then
+                              stage = "cancelled"
+                              progress = 0
+                              filename = "Отменено"
+                            else
+                              stage = "error"
+                            end
                             notifyUpdate()
                           end]]
     source, err = replaceOnce(source, oldError, newError)
