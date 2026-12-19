@@ -104,8 +104,9 @@ function render(){
   const actions=document.createElement('div');actions.className='actions';
   const main=document.createElement('button');main.className='btn';main.disabled=!can||!bridgeReady||tasks[file]==='busy';
   main.textContent=tasks[file]==='busy'?'Загрузка…':isInstalled?'Обновить / переустановить':'Скачать';
-  main.onclick=()=>{const task='lib-'+Date.now()+'-'+(nextTask++);tasks[file]='busy';render();send({action:'downloadFile',name:file,url:item.source.downloadUrl,type:'mod',zip:false,task:task});};
+  main.onclick=()=>{const task='lib-'+Date.now()+'-'+(nextTask++);tasks[file]='busy';taskFiles[task]=file;progressByFile[file]={stage:'prepare',progress:0};render();send({action:'downloadFile',name:file,url:item.source.downloadUrl,type:'mod',zip:false,task:task});};
   actions.appendChild(main);
+  if(tasks[file]==='busy'){const cancel=document.createElement('button');cancel.className='btn secondary';cancel.textContent='Отменить';cancel.onclick=()=>{const task=Object.keys(taskFiles).find(k=>taskFiles[k]===file);if(task)send({action:'cancelTask',task:task});};actions.appendChild(cancel);}
   if(isInstalled){const del=document.createElement('button');del.className='btn danger';del.textContent='Удалить';del.onclick=()=>send({action:'removeFile',name:file,type:'mod',zip:false});actions.appendChild(del);}
   if(!can){main.textContent='Нет прямого файла';main.disabled=true;}
   card.append(tags,title,author,desc,ver,actions);
