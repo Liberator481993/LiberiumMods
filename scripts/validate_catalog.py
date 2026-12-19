@@ -44,6 +44,7 @@ if not isinstance(items, list):
 
 seen: set[str] = set()
 first_party = 0
+system_tools = 0
 direct = 0
 for index, item in enumerate(items):
     label = f"items[{index}]"
@@ -63,8 +64,11 @@ for index, item in enumerate(items):
         if not valid_script_url(download_url):
             fail(f"{label}: downloadUrl is not an allowed public HTTPS Lua/TXT URL")
 
-    if source_type == "liberium":
-        first_party += 1
+    if source_type in ("liberium", "system"):
+        if source_type == "liberium":
+            first_party += 1
+        else:
+            system_tools += 1
         rel = source.get("filePath", "")
         if not rel or Path(rel).is_absolute() or ".." in Path(rel).parts:
             fail(f"{label}: unsafe or missing first-party filePath")
@@ -118,4 +122,4 @@ if errors:
         print(" -", error)
     sys.exit(1)
 
-print(f"Liberium Mods OK: {len(items)} entries, {direct} direct downloads, {first_party} first-party payload(s).")
+print(f"Liberium Mods OK: {len(items)} entries, {direct} direct downloads, {first_party} personal script(s), {system_tools} system tool(s).")
