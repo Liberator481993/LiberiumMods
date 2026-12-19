@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 20,
-  "updatedAt": "2026-12-19T12:30:00Z",
+  "catalogVersion": 21,
+  "updatedAt": "2026-12-19T12:35:00Z",
   "items": [
     {
       "id": "arzmod-action-buttons",
@@ -3394,7 +3394,7 @@
       "version": "0.1.0",
       "game": "Arizona Mobile",
       "loader": "NeoMloader",
-      "updatedAt": "2026-12-19T12:30:00Z",
+      "updatedAt": "2026-12-19T12:35:00Z",
       "enabled": true,
       "source": {
         "type": "liberium",
@@ -3402,7 +3402,7 @@
         "filePath": "scripts/tools/LiberiumStore_Installer.lua",
         "downloadUrl": "https://raw.githubusercontent.com/Liberator481993/LiberiumMods/main/scripts/tools/LiberiumStore_Installer.lua",
         "fileName": "LiberiumStore_Installer.lua",
-        "sha256": "5152c0d37ac0f3f80a502bb5490d1bcc873c78c29da525c54ad06b7de3ac1de5",
+        "sha256": "41c44acc108e3972e96fb89fa4820719b0dcfe88f4134481b362322130b4b5d7",
         "listingUrl": "https://github.com/Liberator481993/LiberiumMods/blob/main/scripts/tools/LiberiumStore_Installer.lua",
         "publisher": "Liberium",
         "syncMode": "manual"
