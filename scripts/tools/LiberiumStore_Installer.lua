@@ -141,6 +141,31 @@ end
     source, err = replaceOnce(source, oldTaskCheck, newTaskCheck)
     if not source then return nil, err end
 
+    local oldProgress = [[
+                          if type == "downloading" then
+                            stage = "loading"
+                            progress = pos/total_size*100
+                            notifyUpdate()
+                          elseif type == "finished" then]]
+    local newProgress = [[
+                          if type == "downloading" then
+                            local maxBytes = 5 * 1024 * 1024
+                            local received = tonumber(pos) or 0
+                            local total = tonumber(total_size) or 0
+                            if received > maxBytes or total > maxBytes then
+                              os.remove(tempPath)
+                              stage = "error"
+                              filename = "Файл больше 5 МБ"
+                              notifyUpdate()
+                              return false
+                            end
+                            stage = "loading"
+                            progress = total > 0 and received/total*100 or 0
+                            notifyUpdate()
+                          elseif type == "finished" then]]
+    source, err = replaceOnce(source, oldProgress, newProgress)
+    if not source then return nil, err end
+
     local oldDownload = 'downloadToFile(json.url, jsonModPath..json.name, function(type, pos, total_size)'
     local newDownload = 'local tempPath = jsonModPath..json.name..".liberium.tmp"\n                        downloadToFile(json.url, tempPath, function(type, pos, total_size)'
     source, err = replaceOnce(source, oldDownload, newDownload)
