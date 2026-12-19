@@ -21,7 +21,7 @@ The current manager already exposes a WebView store tab and handles these JSON a
 - `downloadFile`: asks for confirmation, downloads into the NeoMloader working directory when `type: "mod"`, reports progress, and loads a non-archive Lua file.
 - `removeFile`: asks for confirmation, unloads a Lua script if it is running, and deletes the file.
 - `isModInstalled`: checks whether a file exists and reports its size.
-- `cancelTask`: cancels an active download.
+- `cancelTask`: cancels an active download. The page tracks each task ID separately so cancellation and errors clear the correct card even when the manager changes the displayed filename.
 - `scriptSession`: stores the active store session ID.
 
 The manager sends these callbacks to the page:
@@ -38,7 +38,7 @@ The WebViews library routes page console messages to the Lua callback as `WV_ANS
 
 - `store/index.html`: mobile-first Liberium store UI. It reads the shared catalog, shows authors/categories/versions, checks installed files, and sends install/remove actions to the in-game manager.
 - `store/16kb.rofl`: the availability probe expected by the current manager.
-- `scripts/tools/LiberiumStore_Installer.lua`: personal installer for the user's Script Manager 2.1 ARZMOD source. It creates an original backup, changes the store URL to Liberium, removes the rewarded-ad call, validates public HTTPS Lua/TXT sources and safe filenames, and stages updates through a temporary file with rollback.
+- `scripts/tools/LiberiumStore_Installer.lua`: system installer for the Script Manager 2.1 ARZMOD source file found in the current APK. It creates an original backup, changes the store URL to Liberium, removes the rewarded-ad call, validates public HTTPS Lua/TXT sources and safe filenames, and stages updates through a temporary file with rollback. It appears under **Инструменты**, not **Мои (Liberium)**.
 - `.github/workflows/pages.yml`: deploys the store site after the branch is merged to `main` and GitHub Pages is available.
 
 The installer intentionally refuses an unrecognized Script Manager version instead of modifying a different file blindly.
@@ -64,7 +64,7 @@ All filenames must be sanitized to a single Lua/TXT filename. The store page nev
 
 ## Verification still required
 
-The code and store page are committed on this feature branch, but the end-to-end in-game path has not yet been tested on the user's device. Before calling it finished, verify:
+The integration was matched against the Script Manager 2.1 source file found in the current APK; that file's own header identifies MonetLoader 3.0.0. The user's runtime is NeoMloader, so the end-to-end patch and bridge still require an on-device check before calling compatibility confirmed. Before calling it finished, verify:
 1. GitHub Pages deployment and the `16kb.rofl` probe.
 2. The personal installer patches the exact Script Manager 2.1 file and leaves its backup.
 3. The in-game WebView sends a JSON action to `WV_ANSWER`.
