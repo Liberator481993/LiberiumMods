@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 20,
-  "updatedAt": "2026-12-19T17:09:12.791110+00:00",
+  "catalogVersion": 21,
+  "updatedAt": "2026-12-19T21:23:35.104401+00:00",
   "items": [
     {
       "id": "arzmod-action-buttons",
@@ -1198,13 +1198,13 @@
     {
       "id": "arzmod-airbrake",
       "name": "AirBrake",
-      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "https://t.me/lua_arzmod",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T12:09:24.620755+00:00",
+      "updatedAt": "2026-12-19T21:23:35.104145+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1398,13 +1398,13 @@
     {
       "id": "arzmod-autofaminvite",
       "name": "AutoFamInvite",
-      "description": "Cкрипт который автоматически высылает /faminvite игрокам в радиусе. Так-же, в меню, подгрузив инфу про ЛВЛа, скрипт проверяет игроков на лвл выше 2. Использование Введите команду в игре для активации скрипта: /faminv - меню, /finv - вкл./выкл. Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Cкрипт который автоматически высылает /faminvite игрокам в радиусе. Так-же, в меню, подгрузив инфу про ЛВЛа, скрипт проверяет игроков на лвл выше 2. Использование Введите команду в игре для активации скрипта: /faminv - меню, /finv - вкл./выкл. Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "Chorty, port by ospx",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T12:09:24.620770+00:00",
+      "updatedAt": "2026-12-19T21:23:35.104174+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1422,13 +1422,11 @@
       "version": "3.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T12:09:24.621014+00:00",
+      "updatedAt": "2026-12-19T21:23:35.104227+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/autoflip-avtomaticheskiy-domkrat",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1048/69b65b01221fb8562ed2c772791765bad0bb021ccec0c354c5fef728e4a6cc34.lua",
-        "fileName": "AutoFlip.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1598,13 +1596,13 @@
     {
       "id": "arzmod-bonus-tools-13-gg",
       "name": "Bonus-Tools (13=GG)",
-      "description": "🎁 Admin-Tools (Админ Тулс) - передовое и бесплатное программное обеспечение для администрации с мобильных устройств от Роя Шелби с последними обновлениями. Использование Введите команду в игре для активации скрипта: /amenu Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "🎁 Admin-Tools (Админ Тулс) - передовое и бесплатное программное обеспечение для администрации с мобильных устройств от Роя Шелби с последними обновлениями. Использование Введите команду в игре для активации скрипта: /amenu Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "https://vk.com/13goodgame",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T12:09:24.621022+00:00",
+      "updatedAt": "2026-12-19T21:23:35.104237+00:00",
       "enabled": true,
       "source": {
         "type": "external",
