@@ -100,7 +100,7 @@ function render(){
   const ver=document.createElement('div');ver.className='version';ver.textContent='Версия '+(item.version||'?')+' · '+(item.loader||'совместимость с NeoMloader не подтверждена');
   const actions=document.createElement('div');actions.className='actions';
   const main=document.createElement('button');main.className='btn';main.disabled=!can||!bridgeReady||tasks[file]==='busy';
-  main.textContent=tasks[file]==='busy'?'Загрузка…':isInstalled?'Установлено':'Скачать';
+  main.textContent=tasks[file]==='busy'?'Загрузка…':isInstalled?'Обновить / переустановить':'Скачать';
   main.onclick=()=>{const task='lib-'+Date.now()+'-'+(nextTask++);tasks[file]='busy';render();send({action:'downloadFile',name:file,url:item.source.downloadUrl,type:'mod',zip:false,task:task});};
   actions.appendChild(main);
   if(item.source&&item.source.listingUrl){const link=document.createElement('button');link.className='btn secondary';link.textContent='Страница';link.onclick=()=>{location.href=item.source.listingUrl;};actions.appendChild(link);}
