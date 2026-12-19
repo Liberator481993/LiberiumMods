@@ -196,7 +196,16 @@ end
                               end
                               os.remove(backupPath)
                               local hadBackup = false
-                              if oldFile then hadBackup = os.rename(targetPath, backupPath) and true or false end
+                              if oldFile then
+                                hadBackup = os.rename(targetPath, backupPath) and true or false
+                                if not hadBackup then
+                                  os.remove(tempPath)
+                                  stage = "error"
+                                  filename = "Не удалось сохранить резервную копию"
+                                  notifyUpdate()
+                                  return false
+                                end
+                              end
                               if not isLiberiumScriptPayload(tempPath) then
                                 os.remove(tempPath)
                                 if hadBackup then os.rename(backupPath, targetPath) end
@@ -206,6 +215,7 @@ end
                                 return false
                               end
                               if not os.rename(tempPath, targetPath) then
+                                os.remove(tempPath)
                                 if hadBackup then os.rename(backupPath, targetPath) end
                                 stage = "error"
                                 filename = "Не удалось заменить файл"
