@@ -105,7 +105,6 @@ function render(){
   main.textContent=tasks[file]==='busy'?'Загрузка…':isInstalled?'Обновить / переустановить':'Скачать';
   main.onclick=()=>{const task='lib-'+Date.now()+'-'+(nextTask++);tasks[file]='busy';render();send({action:'downloadFile',name:file,url:item.source.downloadUrl,type:'mod',zip:false,task:task});};
   actions.appendChild(main);
-  if(item.source&&item.source.listingUrl){const link=document.createElement('button');link.className='btn secondary';link.textContent='Страница';link.onclick=()=>{location.href=item.source.listingUrl;};actions.appendChild(link);}
   if(isInstalled){const del=document.createElement('button');del.className='btn danger';del.textContent='Удалить';del.onclick=()=>send({action:'removeFile',name:file,type:'mod',zip:false});actions.appendChild(del);}
   if(!can){main.textContent='Нет прямого файла';main.disabled=true;}
   card.append(tags,title,author,desc,ver,actions);
