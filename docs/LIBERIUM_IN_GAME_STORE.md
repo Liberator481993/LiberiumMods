@@ -9,9 +9,12 @@ This is the integration contract for the Liberium-owned store used by both:
 Catalog:
 `https://raw.githubusercontent.com/Liberator481993/LiberiumMods/main/catalog/catalog.json`
 
-The Launcher and the in-game store must show the same entries and versions. Script files are installed into the same NeoMloader working directory, not into a second store-specific folder.
+Web store:
+`https://liberator481993.github.io/LiberiumMods/store/`
 
-## Existing Script Manager capabilities verified from the user's installed Script Manager source
+The Launcher and the in-game store show the same entries and versions. Script files are installed into the same NeoMloader working directory, not into a second store-specific folder.
+
+## Existing Script Manager capabilities verified from the user's installed source
 
 The current manager already exposes a WebView store tab and handles these JSON actions from its page:
 
@@ -29,11 +32,18 @@ The manager sends these callbacks to the page:
 - `setFilename(filename)`
 - `setModInstalled(filename, installed, size?)`
 
-The current manager also has a page-host allowlist in `isAllowedUrl()` and an existing `showAds()` call in the download path. A Liberium personal fork must add the Liberium store origin to the allowlist and remove the ad/VIP dependency from the download path. It must not change the underlying NeoMloader script enumeration or the user's existing script files.
+The WebViews library routes page console messages to the Lua callback as `WV_ANSWER`; the store page sends JSON via `console.log(JSON.stringify(payload))`, matching the manager's `cjson.decode(data.msg)` handler.
+
+## Added in this branch
+
+- `store/index.html`: mobile-first Liberium store UI. It reads the shared catalog, shows authors/categories/versions, checks installed files, and sends install/remove actions to the in-game manager.
+- `store/16kb.rofl`: the availability probe expected by the current manager.
+- `scripts/tools/LiberiumStore_Installer.lua`: personal installer for the user's Script Manager 2.1 ARZMOD source. It creates an original backup, changes the store URL to Liberium, removes the rewarded-ad call, validates public HTTPS Lua/TXT sources and safe filenames, and stages updates through a temporary file with rollback.
+- `.github/workflows/pages.yml`: deploys the store site after the branch is merged to `main` and GitHub Pages is available.
+
+The installer intentionally refuses an unrecognized Script Manager version instead of modifying a different file blindly.
 
 ## Store action payloads
-
-The store page sends JSON messages using the Script Manager WebViews library's supported answer mechanism. Payloads:
 
 ```json
 { "action": "downloadFile", "name": "Example.lua", "url": "https://raw.githubusercontent.com/owner/repo/main/Example.lua", "type": "mod", "zip": false, "task": "unique-task-id" }
@@ -42,16 +52,21 @@ The store page sends JSON messages using the Script Manager WebViews library's s
 { "action": "cancelTask", "task": "unique-task-id" }
 ```
 
-All filenames must be sanitized to a single Lua/TXT filename. The store page must never pass a path supplied by catalog metadata. The Lua side resolves the destination to the NeoMloader working directory.
+All filenames must be sanitized to a single Lua/TXT filename. The store page never passes a destination path from catalog metadata. The Lua side resolves the destination to the NeoMloader working directory.
 
 ## Download rules
 
-- First-party Liberium files are served from this repository and carry a SHA-256 in the catalog. The client verifies the hash before install.
-- Third-party Arizona Mods entries retain their original author and listing URL. Only a documented public direct Lua/TXT file URL can be installed directly; metadata-only entries remain unavailable in one-tap mode.
+- First-party Liberium files are served from this repository and carry a SHA-256 in the catalog. The native Launcher verifies the hash before install.
+- Third-party Arizona Mods entries retain their original author and listing URL. Only a documented public direct Lua/TXT file URL can be installed directly; metadata-only entries remain listed but unavailable for one-tap download.
 - No login bypass, paywall bypass, private endpoint scraping, or unauthorized mirroring.
-- Downloads are temporary until validated. An update preserves the old file until the new file is fully downloaded and validated.
-- ZIP bundles are not treated as Lua scripts; they require a separate explicit archive-install flow and user confirmation.
+- In-game updates are staged to a temporary file and retain a rollback copy before replacement.
+- ZIP bundles are not treated as Lua scripts; they require a separate explicit archive-install flow.
 
-## Current implementation boundary
+## Verification still required
 
-The native Launcher already has a catalog reader, folder picker, Lua/TXT importer, direct downloader, and backup/rollback install path. The in-game Script Manager protocol above is verified from its Lua source. The remaining integration work is to ship the Liberium-owned WebView page and a tested personal Script Manager fork with the bridge transport adapted to the installed `webviews` library. Do not mark the in-game store as working until a real device test confirms the page-to-Lua message path and a downloaded test script appears in `script.list()`.
+The code and store page are committed on this feature branch, but the end-to-end in-game path has not yet been tested on the user's device. Before calling it finished, verify:
+1. GitHub Pages deployment and the `16kb.rofl` probe.
+2. The personal installer patches the exact Script Manager 2.1 file and leaves its backup.
+3. The in-game WebView sends a JSON action to `WV_ANSWER`.
+4. A test Lua file downloads, appears in `script.list()`, loads, and can be removed.
+5. A failed update restores the previous file.
