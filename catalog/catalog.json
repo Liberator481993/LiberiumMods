@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 25,
-  "updatedAt": "2026-12-19T13:15:00Z",
+  "catalogVersion": 26,
+  "updatedAt": "2026-12-19T13:20:00Z",
   "items": [
     {
       "id": "arzmod-action-buttons",
@@ -3402,7 +3402,7 @@
         "filePath": "scripts/tools/LiberiumStore_Installer.lua",
         "downloadUrl": "https://raw.githubusercontent.com/Liberator481993/LiberiumMods/main/scripts/tools/LiberiumStore_Installer.lua",
         "fileName": "LiberiumStore_Installer.lua",
-        "sha256": "2224b08cd32fd4d480f5fe6dc7449fce0fd570e19aa4cf6893dfba629b4f557d",
+        "sha256": "a0b966954c7e4199a77c2b394b72ed6d51fe0faf965d63dea66149053cb5c52b",
         "listingUrl": "https://github.com/Liberator481993/LiberiumMods/blob/main/scripts/tools/LiberiumStore_Installer.lua"
       }
     }
