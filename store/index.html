@@ -70,7 +70,7 @@ function safeName(item){
  return candidate.slice(0,110);
 }
 function available(item){return !!(item.source&&item.source.downloadUrl&&validUrl(item.source.downloadUrl)&&safeName(item));}
-function sourceLabel(item){return item.source&&item.source.type==='liberium'?'LIBERIUM':'ARZMOD / ВНЕШНИЙ';}
+function sourceLabel(item){const t=item.source&&item.source.type;return t==='liberium'?'LIBERIUM':t==='system'?'LIBERIUM SYSTEM':'ARZMOD / ВНЕШНИЙ';}
 function shortText(v,n){v=String(v||'');return v.length>n?v.slice(0,n-1)+'…':v;}
 function sendInstalledChecks(){
  catalog.filter(x=>available(x)).forEach(x=>send({action:'isModInstalled',name:safeName(x),type:'mod'}));
@@ -87,8 +87,8 @@ function render(){
  const catEl=document.getElementById('categories');catEl.innerHTML='';
  cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(category===c?' active':'');b.textContent=c;b.onclick=()=>{category=c;render();};catEl.appendChild(b);});
  const sourceEl=document.getElementById('sources');sourceEl.innerHTML='';
- ['Все источники','Мои (Liberium)','ARZMOD'].forEach(v=>{const b=document.createElement('button');b.className='chip'+(sourceFilter===v?' active':'');b.textContent=v;b.onclick=()=>{sourceFilter=v;render();};sourceEl.appendChild(b);});
- const filtered=catalog.filter(x=>(category==='Все'||x.category===category)&&(sourceFilter==='Все источники'||(sourceFilter==='Мои (Liberium)'?x.source&&x.source.type==='liberium':x.source&&x.source.type==='external'))&&[x.name,x.description,x.author,x.category].some(v=>String(v||'').toLowerCase().includes(q)));
+ ['Все источники','Мои (Liberium)','ARZMOD','Инструменты'].forEach(v=>{const b=document.createElement('button');b.className='chip'+(sourceFilter===v?' active':'');b.textContent=v;b.onclick=()=>{sourceFilter=v;render();};sourceEl.appendChild(b);});
+ const filtered=catalog.filter(x=>(category==='Все'||x.category===category)&&(sourceFilter==='Все источники'||(sourceFilter==='Мои (Liberium)'?x.source&&x.source.type==='liberium':sourceFilter==='Инструменты'?x.source&&x.source.type==='system':x.source&&x.source.type==='external'))&&[x.name,x.description,x.author,x.category].some(v=>String(v||'').toLowerCase().includes(q)));
  const list=document.getElementById('list');list.innerHTML='';
  document.getElementById('count').textContent=filtered.length+' из '+catalog.length+' скриптов · '+catalog.filter(available).length+' с прямой загрузкой';
  document.getElementById('empty').hidden=filtered.length!==0;
