@@ -249,13 +249,14 @@ end
                           end]]
     local newCancel = [[
                           if isTaskCancelled() then
-                            if type == "finished" then
-                              os.remove(tempPath)
-                              canceledTasks[json.task] = nil
-                            end
                             stage = "cancelled"
                             progress = 0
                             filename = "Отменено"
+                            if type == "finished" or type == "error" then
+                              os.remove(tempPath)
+                              canceledTasks[json.task] = nil
+                              notifyUpdate()
+                            end
                             return false
                           end]]
     source, err = replaceOnce(source, oldCancel, newCancel)
