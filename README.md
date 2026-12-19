@@ -1,19 +1,18 @@
 # Liberium Mods
 
-Public catalog and distribution source for the Liberium Launcher and future NeoMloader in-game Script Manager.
+Public catalog and distribution source for the Liberium Launcher and NeoMloader in-game Script Manager.
+
+## Personal store
+
+- Web store: `https://liberator481993.github.io/LiberiumMods/store/` (available after the Pages workflow is enabled and deployed).
+- Shared catalog: `https://raw.githubusercontent.com/Liberator481993/LiberiumMods/main/catalog/catalog.json`
+- The Launcher and in-game Script Manager use the same catalog and install into the same NeoMloader folder.
+- The in-game integration installer is `scripts/tools/LiberiumStore_Installer.lua`. It backs up the installed Script Manager before patching it.
 
 ## Sources
 
 - **Liberium**: scripts maintained by Liberator481993 and distributed from this repository. Add a script entry to `catalog/catalog.json` and upload its file under `scripts/<category>/<slug>/`.
-- **Arizona Mods**: third-party listings are represented as external-source entries. The launcher must link downloads to the original publisher/source. Liberium does not mirror third-party files without permission.
-
-## Catalog
-
-Raw catalog URL:
-
-`https://raw.githubusercontent.com/Liberator481993/LiberiumMods/main/catalog/catalog.json`
-
-Schema: `catalog/schema-v1.json`
+- **Arizona Mods**: third-party listings are represented as external-source entries. Public direct Lua/TXT files can be installed in-app; metadata-only entries remain listed but do not get a fake download button.
 
 ## Publishing a Liberium script
 
@@ -23,10 +22,6 @@ Schema: `catalog/schema-v1.json`
 4. Set `downloadUrl` to the raw GitHub URL for the exact file.
 5. Set `sha256` to the file's SHA-256 digest.
 6. Commit both the script and catalog together.
-
-## Third-party entries
-
-Third-party entries use `source.type = "external"`, identify the original publisher and canonical listing URL, and must not point to a Liberium mirror unless redistribution is explicitly authorized. Automatic syncing is only enabled when the source provides a permitted stable feed/API or explicit permission.
 
 ## Compatibility
 
