@@ -40,7 +40,8 @@ footer{text-align:center;color:#677493;font-size:10px;padding:20px 0 5px}
 </header>
 <section class="hero"><h1>Скрипты прямо в игре</h1><p>Один каталог для Liberium Launcher и игрового Script Manager. Установка идёт в папку NeoMloader. Собственные скрипты и публичные моды отображаются вместе.</p></section>
 <div class="controls"><input id="search" placeholder="Поиск скрипта или автора"><input id="refresh" type="button" value="Обновить каталог"></div>
-<div class="categories" id="sources"></div>\n<div class="categories" id="categories"></div>
+<div class="categories" id="sources"></div>
+<div class="categories" id="categories"></div>
 <div class="meta"><span id="count">Загружаю каталог…</span><span id="loaderVersion"></span></div>
 <div class="list" id="list"></div>
 <div class="note" id="empty" hidden>Ничего не найдено.</div>
@@ -51,7 +52,7 @@ footer{text-align:center;color:#677493;font-size:10px;padding:20px 0 5px}
 'use strict';
 const CATALOG_URL = new URL('../catalog/catalog.json', location.href).toString();
 const ALLOWED = ['app.arzmod.com','raw.githubusercontent.com','github.com','githubusercontent.com','cdn.jsdelivr.net'];
-let catalog=[], category='Все', sourceFilter='Все источники', installed={}, tasks={}, progressByFile={}, bridgeReady=false, nextTask=1, versionNum=null;
+let catalog=[], category='Все', sourceFilter='Все источники', installed={}, tasks={}, taskFiles={}, progressByFile={}, bridgeReady=false, nextTask=1, versionNum=null;
 
 function send(payload){ try{ console.log(JSON.stringify(payload)); }catch(e){ setStatus('Ошибка связи',false); } }
 function setStatus(text,ok){ const el=document.getElementById('bridgeStatus'); el.textContent=text; el.style.color=ok?'var(--green)':'var(--red)'; }
@@ -122,12 +123,14 @@ window.app={
  webInitialize:function(){bridgeReady=true;setStatus('Script Manager подключён',true);loadCatalog();},
  scriptVersion:function(v){versionNum=v;document.getElementById('loaderVersion').textContent='Script Manager '+v;},
  onDownloadProgress:function(task,stage,filename,progress){
-  if(stage==='completed'){installed[filename]=true;delete tasks[filename];delete progressByFile[filename];}
-  else if(stage==='error'||stage==='cancelled'){delete tasks[filename];delete progressByFile[filename];}
-  else{tasks[filename]='busy';progressByFile[filename]={stage:stage,progress:Number(progress)||0};}
+  const file=taskFiles[task]||filename;
+  if(stage==='completed'){installed[file]=true;delete tasks[file];delete progressByFile[file];delete taskFiles[task];}
+  else if(stage==='error'||stage==='cancelled'){delete tasks[file];delete progressByFile[file];delete taskFiles[task];}
+  else{tasks[file]='busy';progressByFile[file]={stage:stage,progress:Number(progress)||0};}
   render();
-  if(stage==='error')setStatus('Ошибка загрузки',false);
-  if(stage==='completed')setStatus('Установлено в NeoMloader',true);
+  if(stage==='error')setStatus('Ошибка загрузки: '+String(filename||'неизвестно'),false);
+  else if(stage==='cancelled')setStatus('Загрузка отменена',false);
+  else if(stage==='completed')setStatus('Установлено в NeoMloader',true);
  },
  onInstallStage:function(stage){setStatus(stage==='loading'?'Скачиваю…':'Устанавливаю…',true);},
  setFilename:function(name){},
