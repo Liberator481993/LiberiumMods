@@ -56,7 +56,7 @@ All filenames must be sanitized to a single Lua/TXT filename. The store page nev
 
 ## Download rules
 
-- First-party Liberium files are served from this repository and carry a SHA-256 in the catalog. The native Launcher verifies the hash before install.
+- First-party Liberium files are served from this repository and carry a SHA-256 in the catalog. The native Launcher verifies the hash before install. The in-game page stays self-contained and does not send the player to third-party listing pages; metadata-only entries show no direct-download action.
 - Third-party Arizona Mods entries retain their original author and listing URL. Only a documented public direct Lua/TXT file URL can be installed directly; metadata-only entries remain listed but unavailable for one-tap download.
 - No login bypass, paywall bypass, private endpoint scraping, or unauthorized mirroring.
 - In-game updates are staged to a temporary file and retain a rollback copy before replacement.
