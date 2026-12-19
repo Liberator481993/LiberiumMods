@@ -249,7 +249,10 @@ end
                           end]]
     local newCancel = [[
                           if isTaskCancelled() then
-                            if type == "finished" then os.remove(tempPath) end
+                            if type == "finished" then
+                              os.remove(tempPath)
+                              canceledTasks[json.task] = nil
+                            end
                             stage = "cancelled"
                             progress = 0
                             filename = "Отменено"
