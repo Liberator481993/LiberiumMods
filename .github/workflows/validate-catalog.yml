@@ -18,6 +18,8 @@ jobs:
         run: sha256sum scripts/tools/LiberiumStore_Installer.lua
       - name: Validate catalog and first-party checksums
         run: python3 scripts/validate_catalog.py
+      - name: Validate Python catalog tools
+        run: python3 -m py_compile scripts/sync_arzmod.py scripts/validate_catalog.py scripts/validate_store.py
       - name: Validate in-game store JavaScript
         run: python3 scripts/validate_store.py
       - name: Install Lua 5.1 parser
