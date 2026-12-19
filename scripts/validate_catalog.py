@@ -85,7 +85,7 @@ for index, item in enumerate(items):
         if not re.fullmatch(r"[0-9a-f]{64}", expected):
             fail(f"{label}: missing/invalid SHA-256")
         elif actual != expected:
-            fail(f"{label}: SHA-256 mismatch for {rel}")
+            fail(f"{label}: SHA-256 mismatch for {rel}: expected {expected}, actual {actual}")
         if not source.get("fileName", "").lower().endswith((".lua", ".txt")):
             fail(f"{label}: first-party fileName must end in .lua or .txt")
     elif source_type == "external":
