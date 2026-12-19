@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 22,
-  "updatedAt": "2026-12-19T12:40:00Z",
+  "catalogVersion": 23,
+  "updatedAt": "2026-12-19T13:05:00Z",
   "items": [
     {
       "id": "arzmod-action-buttons",
@@ -3383,29 +3383,6 @@
         "listingUrl": "https://app.arzmod.com/mod/producthelper-2",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
-      }
-    },
-    {
-      "id": "liberium-store-installer",
-      "name": "Liberium Store Integration",
-      "description": "Подключает встроенный магазин Liberium к игровому Script Manager NeoMloader. Делает резервную копию оригинального менеджера, убирает rewarded-ad вызов и включает безопасную загрузку Lua/TXT через личный каталог.",
-      "category": "Инструменты",
-      "author": "Liberium",
-      "version": "0.1.0",
-      "game": "Arizona Mobile",
-      "loader": "NeoMloader",
-      "updatedAt": "2026-12-19T12:40:00Z",
-      "enabled": true,
-      "source": {
-        "type": "liberium",
-        "repository": "Liberator481993/LiberiumMods",
-        "filePath": "scripts/tools/LiberiumStore_Installer.lua",
-        "downloadUrl": "https://raw.githubusercontent.com/Liberator481993/LiberiumMods/main/scripts/tools/LiberiumStore_Installer.lua",
-        "fileName": "LiberiumStore_Installer.lua",
-        "sha256": "9aa8a1399fd01c790513cad64434d8ac1187403ba509d9531e87c67ad3659f76",
-        "listingUrl": "https://github.com/Liberator481993/LiberiumMods/blob/main/scripts/tools/LiberiumStore_Installer.lua",
-        "publisher": "Liberium",
-        "syncMode": "manual"
       }
     }
   ]
