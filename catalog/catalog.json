@@ -1,22 +1,24 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 23,
-  "updatedAt": "2026-12-20T12:18:07.770932+00:00",
+  "catalogVersion": 24,
+  "updatedAt": "2026-12-20T17:28:46.861999+00:00",
   "items": [
     {
       "id": "arzmod-action-buttons",
       "name": "Action Buttons",
-      "description": "Кнопка взаимодействия с анимацией, заменяет системный, появляется так-же на старом интерфейсе Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Кнопка взаимодействия с анимацией, заменяет системный, появляется так-же на старом интерфейсе Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Интерфейс",
       "author": "OSPx",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770455+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861365+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/action-buttons",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1/69b825688f195_Action_Buttons.lua",
+        "fileName": "Action_Buttons.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -76,6 +78,24 @@
       }
     },
     {
+      "id": "arzmod-auto-captcha",
+      "name": "Auto Captcha",
+      "description": "Автоматически решает капчу на рыбалке, начальной ферме и других похожих работах(на инко работать не будет, там совсем другая капча). Так-же предотвращает отображение интерфейса капчи (работает в фоновом режиме) Использование /aucp - вкл/выкл капчу /aucpd - задержка и разброс(в мс), например: /aucpd 1000 - задержка без разброса, /aucp 1000 2000 - с разбросом /aucpoff - выкл разброс. Комментарии (0)",
+      "category": "Интерфейс",
+      "author": "Тг Monetbinder, @T23Vladimir(адаптация и фикс)",
+      "version": "2.0",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-20T17:19:13.301904+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/auto-captcha",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
       "id": "arzmod-autoclicker",
       "name": "AutoClicker",
       "description": "при появлении на экране мини-игры - автоматически срабатывает автокликер Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
@@ -107,6 +127,24 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/autofill",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-captchatraining",
+      "name": "CaptchaTraining",
+      "description": "Скрипт для тренировки ввода капчи, полезен как и для начинающих, так и опытных ловцов. Примечание: после перезагрузки скрипта есть 1 баг - после ввода капчи не стирается текст прошлой капчи(перезаходите или не перезагружайте данный скрипт). Использование /cp - активация капчи /cpf - активация быстрого режима капчи (чтобы каждый раз не писать /cp) /cpm - перемещение меню капчи /cpmr - сброс позиции меню",
+      "category": "Интерфейс",
+      "author": "Marcus Devil, @T23Vladimir(адаптация и фикс)",
+      "version": "2.1",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-20T17:28:46.861583+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/captchatraining",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -210,11 +248,13 @@
       "version": "1.1",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-17T13:07:54.950982+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861408+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/greenzone",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1048/886a6ae9a296fcc293c6b85786d3e90711fe8cc162ab6629b36c3ce2c01d21e3.lua",
+        "fileName": "GreenZone.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -228,13 +268,11 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770711+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861727+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/kleymo",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/6540/273af279efd7ee213e7f22ce535b1c9a22752e5f881dac5085d5f7dbea847ae0.lua",
-        "fileName": "Kleymo.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -314,13 +352,13 @@
     {
       "id": "arzmod-nofuckingprops-neosyazaemye-stolby",
       "name": "NoFuckingProps || Неосязаемые столбы",
-      "description": "При врезании в столбы, или в другие обьекты (остановки, лавочки, мелкие заборчики и т.п.) ваш автомобиль не будет разворачивать на 360 градусов по всем осям, а вы спокойно продолжите ехать, и тот объект в который вы врезались - просто сломается(визуально только у вас, у других вы просто проедите сквозь) Очень удобный скрипт, дабы не бомбить от каждого столкновения с столбом. Скрипт является читом, всë на ваш страх и риск. Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "При врезании в столбы, или в другие обьекты (остановки, лавочки, мелкие заборчики и т.п.) ваш автомобиль не будет разворачивать на 360 градусов по всем осям, а вы спокойно продолжите ехать, и тот объект в который вы врезались - просто сломается(визуально только у вас, у других вы просто проедите сквозь) Очень удобный скрипт, дабы не бомбить от каждого столкновения с столбом. Скрипт является читом, всë на ваш страх и риск. Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Интерфейс",
       "author": "Cosmo",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770788+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861837+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -500,13 +538,11 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T12:09:24.621077+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861761+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/set-time",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1/b1186140c0801d44c0f286579acf1f0add680f1a9f272543c7bff4319b3da637.lua",
-        "fileName": "set_time.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -568,13 +604,13 @@
     {
       "id": "arzmod-visual-skins",
       "name": "Visual Skins",
-      "description": "[Visual Skins] — удобный визуальный скинченджер для мобильного SA-MP.🔥 Включает в себя абсолютно все стандартные скины GTA:SA / SAMP, а также кастомные скины с Arizona RP! Меняй образ в один клик прямо в игре. Использование /askin Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "[Visual Skins] — удобный визуальный скинченджер для мобильного SA-MP.🔥 Включает в себя абсолютно все стандартные скины GTA:SA / SAMP, а также кастомные скины с Arizona RP! Меняй образ в один клик прямо в игре. Использование /askin Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Интерфейс",
       "author": "Victor Strand",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T12:09:24.620982+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861649+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -628,11 +664,13 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770701+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861718+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/hub-core-tsentr-skriptov",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/2235/16aad1dbbca3d4d61314d3fc337cb3807184960422245b5d86989d7c89cf5d9f.lua",
+        "fileName": "Hub_Core_Tsentr_Skriptov.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -998,6 +1036,24 @@
       }
     },
     {
+      "id": "arzmod-zamenki-na-knopki-v-ch-rno-sero-belom-stilyah",
+      "name": "Заменки на кнопки в чëрно-серо-белом стилях",
+      "description": "ВАЖНО! Для выбора нужной вам заменки нажмите на текст \"Актуальная версия\" под кнопкой \"Скачать\": Примечание: большая часть кнопок на скрине(и в файле) на Аризоне даже не используются - я их не трогал, дабы не удалить ничего лишнего (на работоспособность это не влияет). Так же в течении недели залью заменки на разноцветные кнопки. Использование Пожалуйста, прочтите инструкцию, чтобы активировать установленные файлы: https://app.arzmod.com/articles/modpack-enable Без этого у вас останется чистая игра.",
+      "category": "Сборки",
+      "author": "ВК паблики: BEMOLD MODS, PURPLE MODS",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-20T17:28:46.744572+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/modpack/zamenki-na-knopki-v-ch-rno-sero-belom-stilyah",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
       "id": "arzmod-zamenki-na-kollektsionnye-seta-leg-kachestva",
       "name": "Заменки на коллекционные сета (лег.качества)",
       "description": "Для выбора нужной вам заменки нажмите на текст \"Актуальная версия\" под кнопкой \"Скачать\": Важно: не советую скачивать сразу 2 и более заменки, т.к. файлы с одинаковыми названиями, и они могут конфликтовать(могут пропадать некоторые части сета). Использование Пожалуйста, прочтите инструкцию, чтобы активировать установленные файлы: https://app.arzmod.com/articles/modpack-enable Без этого у вас останется чистая игра. Комментарии (0)",
@@ -1216,13 +1272,13 @@
     {
       "id": "arzmod-anti-dm",
       "name": "ANTI DM",
-      "description": "Убирает табличку о зелёной зоне а также анимацию при дм зз Использование Инструкции по использованию не предоставлены Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Убирает табличку о зелёной зоне а также анимацию при дм зз Использование Инструкции по использованию не предоставлены Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "@lua_arzmod",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770726+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861785+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1344,13 +1400,13 @@
     {
       "id": "arzmod-auto-maska",
       "name": "Auto Maska",
-      "description": "Автоматическое надевание маски по истечению срока действия Использование Активация: /mk Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Автоматическое надевание маски по истечению срока действия Использование Активация: /mk Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "Wallet",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T17:09:12.790959+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861793+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1368,11 +1424,13 @@
       "version": "1.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-14T15:35:16.034473+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861560+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/auto-drugs",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1048/b23dbf9d2bfbca9de7035b9fbc000c22fac226811ee82561e479b2a7256b6385.lua",
+        "fileName": "Auto_Drugs.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1404,11 +1462,13 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T21:23:35.104174+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861564+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/autofaminvite",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/lua4fun/user-uploads/files/AutoFamInvite.lua",
+        "fileName": "AutoFamInvite.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1684,24 +1744,6 @@
       }
     },
     {
-      "id": "arzmod-captchatraining",
-      "name": "CaptchaTraining",
-      "description": "Скрипт, с помощью которого можно потренироваться на капче перед слетом Использование Введите команду в игре для активации скрипта: /captcha Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
-      "category": "Скрипты",
-      "author": "Marcus Devil",
-      "version": "1.0.0",
-      "game": "Arizona Mobile",
-      "loader": "",
-      "updatedAt": "2026-12-14T15:37:30.008133+00:00",
-      "enabled": true,
-      "source": {
-        "type": "external",
-        "listingUrl": "https://app.arzmod.com/mod/captchatraining",
-        "publisher": "ARZMOD",
-        "syncMode": "public-page"
-      }
-    },
-    {
       "id": "arzmod-carhelper",
       "name": "Carhelper",
       "description": "В этом хелпере есть: · 🚦 Авто-шлагбаум — сам поднимает шлагбаумы, когда подъезжаешь. · 🔄 Авто-домкрат — Машина сама встаёт на колёса если ты перевернулся или стоишь на боку. Работает даже в полёте. · 🛑 Кнопка СТОП на экране — мгновенная остановка машины. А пешком — открывает дверь машины. · 🌊 Кнопка «ИЗ ВОДЫ» — улетел в море? Плавно и безопасно вытащит тебя на ближайшую сушу или дорогу ( советую использовать на небольших растояниях от суши где то метров 15-20 иначе может кикнуть античит). 🛡️ Защита · 🚙 Неубиваемая машина — HP не тратится, шины не лопаются, вмятины чинятся сами.",
@@ -1710,11 +1752,13 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-14T15:44:19.813235+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861695+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/carhelper",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1/d3d195d1aa24e1afc159c67a0d4ee143ba1d56fce8655e1ef6d6a0153809fbf8.lua",
+        "fileName": "Carhelper.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1941,10 +1985,10 @@
       "description": "Family Helper Использование Введите команду в игре для активации скрипта: /fh Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "kj mods",
-      "version": "Последняя",
+      "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770418+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861302+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -2082,13 +2126,13 @@
     {
       "id": "arzmod-fps-up",
       "name": "FPS UP",
-      "description": "Скрипт предназначен для оптимизации производительности, увеличивая количество кадров в секунду (FPS) в игре. Использование Введите команду в игре для активации скрипта: /del Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Скрипт предназначен для оптимизации производительности, увеличивая количество кадров в секунду (FPS) в игре. Использование Введите команду в игре для активации скрипта: /del Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "t.me/lua_arz",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770499+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861402+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -2298,13 +2342,13 @@
     {
       "id": "arzmod-mimgui-dialog",
       "name": "Mimgui Dialog",
-      "description": "🔥 Встречайте альфа релиз Mimgui Dialog❗️Скрипт который заменяет стандартные диалоги на Мимгуишные⚠️ Актуальная версия: 1.0 alpha version Использование Введите команду в игре для активации скрипта: /mm Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "🔥 Встречайте альфа релиз Mimgui Dialog❗️Скрипт который заменяет стандартные диалоги на Мимгуишные⚠️ Актуальная версия: 1.0 alpha version Использование Введите команду в игре для активации скрипта: /mm Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "https://t.me/TheopkaStudio",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-17T13:04:11.099019+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861735+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -2376,13 +2420,11 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770588+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861512+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/mushroom-render",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1048/e194955c5d2557d34e6bee6e23f3276f1a9cf11142e991ac52f433fe88a6c84c.lua",
-        "fileName": "Mushroom_Render.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -2606,13 +2648,13 @@
     {
       "id": "arzmod-recon",
       "name": "Recon",
-      "description": "Скрипт позволяет зайти в рекон за любым игроком КОТОРЫЙ НАХОДИТСЯ В ЗОНЕ СТРИМА Скрипт может быть запрещен на некоторых серверах Использование Введите команду в игре для активации скрипта: /ree [id] Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Скрипт позволяет зайти в рекон за любым игроком КОТОРЫЙ НАХОДИТСЯ В ЗОНЕ СТРИМА Скрипт может быть запрещен на некоторых серверах Использование Введите команду в игре для активации скрипта: /ree [id] Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "t.me/lua_arz",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T05:13:34.154317+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861848+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -2678,13 +2720,13 @@
     {
       "id": "arzmod-rollerfix",
       "name": "RollerFix",
-      "description": "Скрипт удаляет задержку после старта бега на 92 и 99 скинах Использование Введите команду в игре для активации скрипта: деактивация/повторная активация: /roller Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Скрипт удаляет задержку после старта бега на 92 и 99 скинах Использование Введите команду в игре для активации скрипта: деактивация/повторная активация: /roller Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "chapo & портировано @osp_x",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T05:13:53.366324+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861852+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -2892,6 +2934,24 @@
       }
     },
     {
+      "id": "arzmod-vconline",
+      "name": "VConline",
+      "description": "активация /vcесли скрипт крашит и пишет\"такой команды не найдено\"переходите в меню логов (проводите сверху слева у карты пальцем справа-налево что бы открыть меню)там ищите пункт Last Crashesвидите скрипт VConline.luaнажимаете Reload и пишите снова в чат /vc Использование активация скрипта-/vc Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "category": "Скрипты",
+      "author": "arizonamob1",
+      "version": "1.0.0",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-20T17:27:09.610208+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/vconline",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
       "id": "arzmod-watermark",
       "name": "Watermark",
       "description": "Чтобы запустить скрипт нудно ввести каманду: /fimg , по пути /android/media/com.arizona.games/monetloader/images вставлять фото, так же можно вставлять обрезаные фото, добавлена конфиг система, теперь фото можно сделать кликабельным и назначать каманды в чат Использование /fimg- активация , фото добавлять по пути: /android/media/com.arizona.games/monetloader/images Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
@@ -2966,17 +3026,19 @@
     {
       "id": "arzmod-avto-piar-rodina-arizona",
       "name": "Авто пиар родина/аризона",
-      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти Открийте още",
+      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "ЯБанан",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770474+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861382+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/avto-piar-rodina-arizona",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/252/ae3ef088a7047d5df68b5cf3893390c3db4c71d3e640aa8e8b11ae50e49cdc38.lua",
+        "fileName": "Avto_piar.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -2984,17 +3046,19 @@
     {
       "id": "arzmod-avto-eda-vip",
       "name": "Авто-еда - VIP",
-      "description": "Автоматически пополняет шкалу голода, с помощью пожирания любой еды. Использование Введите команду в игре для активации скрипта:  /a.eat Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Автоматически пополняет шкалу голода, с помощью пожирания любой еды. Использование Введите команду в игре для активации скрипта:  /a.eat Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "ХЗ",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770468+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861378+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/avto-eda-vip",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/lua4fun/user-uploads/files/AutoEat%20by%20lua_helpers.lua",
+        "fileName": "Avto_eda_VIP.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -3020,13 +3084,13 @@
     {
       "id": "arzmod-avtoprohozhdenie-mini-igry-na-inkassatore",
       "name": "автопрохождение мини-игры на инкассаторе",
-      "description": "автоматически проходит мини-игру на инкассаторе, примерно за 7.5 секунд Использование /ain Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "автоматически проходит мини-игру на инкассаторе, примерно за 7.5 секунд Использование /ain Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "pinokio",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-14T15:44:19.813206+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861571+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3038,13 +3102,13 @@
     {
       "id": "arzmod-avtoprohozhdenie-mini-igry-na-lesopilke-dvk",
       "name": "Автопрохождение мини-игры на лесопилке (ДВК)",
-      "description": "Скрипт полностью автоматизирует прохождение мини-игры на лесопилке (ДВК) Использование /rll - вкл/выкл Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Скрипт полностью автоматизирует прохождение мини-игры на лесопилке (ДВК) Использование /rll - вкл/выкл Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "pinokio",
       "version": "1.2-new-engine",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770672+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861686+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3092,13 +3156,13 @@
     {
       "id": "arzmod-beg-druida-i-drugie-sety",
       "name": "Бег друида и другие сеты [Только на старый движок]",
-      "description": "Можно поменять обычный бег на бег с сетом и есть бесконечный бегОсторожно за использование скрипта могут дать блокировку игрового аккаунтаЧтобы не получить бан отключите отоброжение аксессуаров Скрипт отлично подойдет для ботов Исправил баг при котором при выходе из машины анимка пропадала!!Нашел на платформе на blast.hk и переделал его Использование /arzset Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Можно поменять обычный бег на бег с сетом и есть бесконечный бегОсторожно за использование скрипта могут дать блокировку игрового аккаунтаЧтобы не получить бан отключите отоброжение аксессуаров Скрипт отлично подойдет для ботов Исправил баг при котором при выходе из машины анимка пропадала!!Нашел на платформе на blast.hk и переделал его Использование /arzset Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "ЯБанан",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770554+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861493+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3220,13 +3284,13 @@
     {
       "id": "arzmod-hudmoneyfix",
       "name": "Исправление денег в старом худе",
-      "description": "Исправляет деньги в худе и отображает реальное значение вместо 0, без лимита int32 Использование Активация автоматическая Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Исправляет деньги в худе и отображает реальное значение вместо 0, без лимита int32 Использование Активация автоматическая Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "dmkx",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770777+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861829+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3238,13 +3302,13 @@
     {
       "id": "arzmod-kalkulyator",
       "name": "Калькулятор",
-      "description": "просто калькулятор Использование Введите команду в игре для активации скрипта: /calc пример Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "просто калькулятор Использование Введите команду в игре для активации скрипта: /calc пример Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "неизвестно",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770705+00:00",
+      "updatedAt": "2026-12-20T17:28:46.861722+00:00",
       "enabled": true,
       "source": {
         "type": "external",
