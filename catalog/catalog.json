@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 21,
-  "updatedAt": "2026-12-19T21:23:35.104401+00:00",
+  "catalogVersion": 22,
+  "updatedAt": "2026-12-20T05:04:42.149130+00:00",
   "items": [
     {
       "id": "arzmod-action-buttons",
       "name": "Action Buttons",
-      "description": "Кнопка взаимодействия с анимацией, заменяет системный, появляется так-же на старом интерфейсе Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Кнопка взаимодействия с анимацией, заменяет системный, появляется так-же на старом интерфейсе Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Интерфейс",
       "author": "OSPx",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T17:09:12.790863+00:00",
+      "updatedAt": "2026-12-20T05:04:42.148893+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1198,13 +1198,13 @@
     {
       "id": "arzmod-airbrake",
       "name": "AirBrake",
-      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "https://t.me/lua_arzmod",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T21:23:35.104145+00:00",
+      "updatedAt": "2026-12-20T05:04:42.148950+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1252,13 +1252,13 @@
     {
       "id": "arzmod-anti-rvanka-arzfun",
       "name": "Anti Rvanka ArzFun",
-      "description": "Анти Рванка для Сервера Аризона Фан Использование Инструкции по использованию не предоставлены Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Анти Рванка для Сервера Аризона Фан Использование Инструкции по использованию не предоставлены Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "Langer",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-14T15:34:52.723690+00:00",
+      "updatedAt": "2026-12-20T05:04:42.148935+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1330,13 +1330,11 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T17:09:12.790935+00:00",
+      "updatedAt": "2026-12-20T05:04:42.148980+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/auto-lock",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/lua4fun/user-uploads/files/AutoCar.lua",
-        "fileName": "Auto_lock.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -2968,13 +2966,13 @@
     {
       "id": "arzmod-avto-piar-rodina-arizona",
       "name": "Авто пиар родина/аризона",
-      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти Открийте още",
+      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "ЯБанан",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-17T05:57:55.380419+00:00",
+      "updatedAt": "2026-12-20T05:04:42.148925+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3354,13 +3352,11 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T17:09:12.790892+00:00",
+      "updatedAt": "2026-12-20T05:04:42.148942+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/autoeat-2",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/13/697baf8102957_AutoEat%20by%20Theopka.lua",
-        "fileName": "AutoEat.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
