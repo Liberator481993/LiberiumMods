@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 25,
-  "updatedAt": "2026-12-20T21:43:55.708834+00:00",
+  "catalogVersion": 26,
+  "updatedAt": "2026-12-21T05:43:26.197144+00:00",
   "items": [
     {
       "id": "arzmod-action-buttons",
@@ -1252,13 +1252,13 @@
     {
       "id": "arzmod-airbrake",
       "name": "AirBrake",
-      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "https://t.me/lua_arzmod",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T21:43:55.708474+00:00",
+      "updatedAt": "2026-12-21T05:43:26.196894+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1294,13 +1294,11 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770462+00:00",
+      "updatedAt": "2026-12-21T05:43:26.196801+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/anti-lomka",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/5493/69de5da500f8c2d3fe607ea6ca047ef2f3f028ac83959f2d5b586378e4808cca.lua",
-        "fileName": "Anti_Lomka.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1350,13 +1348,11 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T21:43:55.708547+00:00",
+      "updatedAt": "2026-12-21T05:43:26.196940+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/arizona-chess",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1/f3c8f39e2f4b239a530bbe30a38ca10c17ee3ab5bd184d289af9f367a45373f7.lua",
-        "fileName": "Arizona_Chess.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1388,13 +1384,11 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T21:43:55.708553+00:00",
+      "updatedAt": "2026-12-21T05:43:26.196945+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/auto-lock",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/lua4fun/user-uploads/files/AutoCar.lua",
-        "fileName": "Auto_lock.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1750,13 +1744,11 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T17:28:46.861695+00:00",
+      "updatedAt": "2026-12-21T05:43:26.196968+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/carhelper",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1/d3d195d1aa24e1afc159c67a0d4ee143ba1d56fce8655e1ef6d6a0153809fbf8.lua",
-        "fileName": "Carhelper.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1764,13 +1756,13 @@
     {
       "id": "arzmod-central-market-rodina",
       "name": "Central Market RODINA!!!",
-      "description": "Скрипт от @Edward_Scripts Использование Кнопка появится на экране при входе в игру Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Скрипт от @Edward_Scripts Использование Кнопка появится на экране при входе в игру Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "Edward",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-14T15:37:30.467616+00:00",
+      "updatedAt": "2026-12-21T05:43:26.196844+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3014,13 +3006,11 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T21:43:55.708647+00:00",
+      "updatedAt": "2026-12-21T05:43:26.197001+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/avto-oplata-nalogov",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1/18da9df56ef083d7c624a307832a5c2a53b2d686af712fd3dc438e0830558087.lua",
-        "fileName": "Avto_oplata_nalogov.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -3028,13 +3018,13 @@
     {
       "id": "arzmod-avto-piar-rodina-arizona",
       "name": "Авто пиар родина/аризона",
-      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "ЯБанан",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T21:43:55.708326+00:00",
+      "updatedAt": "2026-12-21T05:43:26.196827+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3088,13 +3078,11 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T21:43:55.708493+00:00",
+      "updatedAt": "2026-12-21T05:43:26.196914+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/avtoprohozhdenie-mini-igry-na-inkassatore",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/4538/eb2346cbf217574b12d7869249c94c5a164de9eeb760fa55559155b95a6b767b.lua",
-        "fileName": "avtoprohozhdenie_mini_igry_na_inkassatore.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -3156,13 +3144,13 @@
     {
       "id": "arzmod-beg-druida-i-drugie-sety",
       "name": "Бег друида и другие сеты [Только на старый движок]",
-      "description": "Можно поменять обычный бег на бег с сетом и есть бесконечный бегОсторожно за использование скрипта могут дать блокировку игрового аккаунтаЧтобы не получить бан отключите отоброжение аксессуаров Скрипт отлично подойдет для ботов Исправил баг при котором при выходе из машины анимка пропадала!!Нашел на платформе на blast.hk и переделал его Использование /arzset Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Можно поменять обычный бег на бег с сетом и есть бесконечный бегОсторожно за использование скрипта могут дать блокировку игрового аккаунтаЧтобы не получить бан отключите отоброжение аксессуаров Скрипт отлично подойдет для ботов Исправил баг при котором при выходе из машины анимка пропадала!!Нашел на платформе на blast.hk и переделал его Использование /arzset Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "ЯБанан",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T21:43:55.708392+00:00",
+      "updatedAt": "2026-12-21T05:43:26.196882+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3198,13 +3186,11 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770478+00:00",
+      "updatedAt": "2026-12-21T05:43:26.196839+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/bystryy-vyhod-s-rieltorki",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1/5732796ef2f15ae9b25905c80a1caf043e91abb52b1c106d109a9ec92a3b2e29.lua",
-        "fileName": "Bystryy_vyhod_s_rieltorki.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
