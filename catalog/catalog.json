@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 26,
-  "updatedAt": "2026-12-21T05:43:26.197144+00:00",
+  "catalogVersion": 27,
+  "updatedAt": "2026-12-21T15:16:47.561366+00:00",
   "items": [
     {
       "id": "arzmod-action-buttons",
@@ -1252,13 +1252,13 @@
     {
       "id": "arzmod-airbrake",
       "name": "AirBrake",
-      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "https://t.me/lua_arzmod",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-21T05:43:26.196894+00:00",
+      "updatedAt": "2026-12-21T15:16:47.561174+00:00",
       "enabled": true,
       "source": {
         "type": "external",
