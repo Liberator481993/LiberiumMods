@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 34,
-  "updatedAt": "2026-12-24T06:09:24.390197+00:00",
+  "catalogVersion": 35,
+  "updatedAt": "2026-12-24T13:56:31.580196+00:00",
   "items": [
     {
       "id": "arzmod-action-buttons",
       "name": "Action Buttons",
-      "description": "Кнопка взаимодействия с анимацией, заменяет системный, появляется так-же на старом интерфейсеМир комиксов Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Кнопка взаимодействия с анимацией, заменяет системный, появляется так-же на старом интерфейсе Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Интерфейс",
-      "author": "Автор указан на ARZMOD",
+      "author": "OSPx",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-24T06:09:24.389738+00:00",
+      "updatedAt": "2026-12-24T13:56:31.579932+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -307,6 +307,24 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/market-helper",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-mc-chat-2",
+      "name": "MC CHAT",
+      "description": "Дополнительный чат который работает поверх окна /trade Обязательно посмотри видеообзор Использование /cchat — включение/выключение чата. /cchatset — открытие настроек чата Настроить можно и через окно чата Комментарии (0)",
+      "category": "Интерфейс",
+      "author": "Marchuk",
+      "version": "1.0.0",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-24T13:52:55.386870+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/mc-chat-2",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1304,13 +1322,13 @@
     {
       "id": "arzmod-anti-lomka",
       "name": "Anti Lomka",
-      "description": "Данные скрипт удаляет эффект ломки от наркотиков. Использование Автоматически Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Данные скрипт удаляет эффект ломки от наркотиков. Использование Автоматически Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "Wallet",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-23T23:02:56.499720+00:00",
+      "updatedAt": "2026-12-24T13:56:31.579950+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1322,13 +1340,13 @@
     {
       "id": "arzmod-anti-rvanka-arzfun",
       "name": "Anti Rvanka ArzFun",
-      "description": "Анти Рванка для Сервера Аризона Фан Использование Инструкции по использованию не предоставлены Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Анти Рванка для Сервера Аризона Фан Использование Инструкции по использованию не предоставлены Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "Langer",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-23T23:02:56.499734+00:00",
+      "updatedAt": "2026-12-24T13:56:31.579967+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1376,13 +1394,13 @@
     {
       "id": "arzmod-arizona-helper",
       "name": "Arizona&Rodina Helper",
-      "description": "Новый универсальный хелпер для любой фракции, который являеться заменой всех старых хелперов MTG MODS (Justice, SMI, Hospital и тд)Моды для игр Сохранены все функции старых хелперов, и добавлено множество новых, например PieMenu и т.д. P.S. MTGVIP для хелпера НЕ ИМЕЕТ отношения к VIP ArzMods, это два абсолютно разных продукта! По всем вопросам: https://t.me/mtgmods/ https://discord.gg/qBPEYjfNhv Использование",
+      "description": "Новый универсальный хелпер для любой фракции, который являеться заменой всех старых хелперов MTG MODS (Justice, SMI, Hospital и тд) Сохранены все функции старых хелперов, и добавлено множество новых, например PieMenu и т.д. P.S. MTGVIP для хелпера НЕ ИМЕЕТ отношения к VIP ArzMods, это два абсолютно разных продукта! По всем вопросам: https://t.me/mtgmods/ https://discord.gg/qBPEYjfNhv Использование",
       "category": "Скрипты",
-      "author": "Автор указан на ARZMOD",
+      "author": "https://t.me/mtgmods",
       "version": "2.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-24T06:09:24.389974+00:00",
+      "updatedAt": "2026-12-24T13:56:31.580040+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1405,6 +1423,24 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/auto-lock",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-auto-maska",
+      "name": "Auto Maska",
+      "description": "Автоматическое надевание маски по истечению срока действия Использование Активация: /mk Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "category": "Скрипты",
+      "author": "Wallet",
+      "version": "1.0.0",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-24T13:56:31.580044+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/auto-maska",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1448,13 +1484,13 @@
     {
       "id": "arzmod-autofaminvite",
       "name": "AutoFamInvite",
-      "description": "Cкрипт который автоматически высылает /faminvite игрокам в радиусе. Так-же, в меню, подгрузив инфу про ЛВЛа, скрипт проверяет игроков на лвл выше 2. Использование Введите команду в игре для активации скрипта: /faminv - меню, /finv - вкл./выкл. Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Cкрипт который автоматически высылает /faminvite игрокам в радиусе. Так-же, в меню, подгрузив инфу про ЛВЛа, скрипт проверяет игроков на лвл выше 2. Использование Введите команду в игре для активации скрипта: /faminv - меню, /finv - вкл./выкл. Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "Chorty, port by ospx",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-22T14:05:47.131074+00:00",
+      "updatedAt": "2026-12-24T13:56:31.579988+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -2188,13 +2224,13 @@
     {
       "id": "arzmod-incassatorhelper",
       "name": "IncassatorHelper",
-      "description": "Полезный скрипт для работы инкассатора, универсальный помощник, который легко настраивается. Подсчитывает акции, ларцы, битки, аризона коины, упавшие в /storage. Прост и понятен. Есть много прикольных функций. Использование Активация: /inc Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Полезный скрипт для работы инкассатора, универсальный помощник, который легко настраивается. Подсчитывает акции, ларцы, битки, аризона коины, упавшие в /storage. Прост и понятен. Есть много прикольных функций. Использование Активация: /inc Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "Western",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-22T23:11:40.333312+00:00",
+      "updatedAt": "2026-12-24T13:56:31.580059+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -2332,13 +2368,13 @@
     {
       "id": "arzmod-mimgui-dialog",
       "name": "Mimgui Dialog",
-      "description": "🔥 Встречайте альфа релиз Mimgui Dialog❗️Скрипт который заменяет стандартные диалоги на Мимгуишные⚠️ Актуальная версия: 1.0 alpha version Использование Введите команду в игре для активации скрипта: /mm Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "🔥 Встречайте альфа релиз Mimgui Dialog❗️Скрипт который заменяет стандартные диалоги на Мимгуишные⚠️ Актуальная версия: 1.0 alpha version Использование Введите команду в игре для активации скрипта: /mm Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "https://t.me/TheopkaStudio",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T17:28:46.861735+00:00",
+      "updatedAt": "2026-12-24T13:56:31.580033+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3351,24 +3387,6 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/kalkulyator-depozita",
-        "publisher": "ARZMOD",
-        "syncMode": "public-page"
-      }
-    },
-    {
-      "id": "arzmod-auto-maska",
-      "name": "Мод не найден",
-      "description": "",
-      "category": "Скрипты",
-      "author": "Автор указан на ARZMOD",
-      "version": "Последняя",
-      "game": "Arizona Mobile",
-      "loader": "",
-      "updatedAt": "2026-12-24T06:09:24.389978+00:00",
-      "enabled": true,
-      "source": {
-        "type": "external",
-        "listingUrl": "https://app.arzmod.com/mod/auto-maska",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
