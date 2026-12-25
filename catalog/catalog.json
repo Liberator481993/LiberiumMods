@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 36,
-  "updatedAt": "2026-12-24T23:00:04.792988+00:00",
+  "catalogVersion": 37,
+  "updatedAt": "2026-12-25T06:05:14.537752+00:00",
   "items": [
     {
       "id": "arzmod-action-buttons",
       "name": "Action Buttons",
-      "description": "Кнопка взаимодействия с анимацией, заменяет системный, появляется так-же на старом интерфейсе Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Кнопка взаимодействия с  анимацией, заменяет системный, появляется так-же на старом интерфейсеМир комиксов Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Интерфейс",
-      "author": "OSPx",
+      "author": "Автор указан на ARZMOD",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-24T13:56:31.579932+00:00",
+      "updatedAt": "2026-12-25T06:05:14.537475+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1526,11 +1526,13 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-17T22:11:22.025173+00:00",
+      "updatedAt": "2026-12-25T06:05:14.537426+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/autoheal-2",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1/9e1676ccfe8e2a73f961feb3c0bb14f3d690591ee13c631a50d917ecc4011a5e.lua",
+        "fileName": "AutoHeal2.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -3088,13 +3090,13 @@
     {
       "id": "arzmod-avto-piar-rodina-arizona",
       "name": "Авто пиар родина/аризона",
-      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "ЯБанан",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-21T05:43:26.196827+00:00",
+      "updatedAt": "2026-12-25T06:05:14.537459+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3160,13 +3162,13 @@
     {
       "id": "arzmod-avtoprohozhdenie-mini-igry-na-lesopilke-dvk",
       "name": "Автопрохождение мини-игры на лесопилке (ДВК)",
-      "description": "Скрипт полностью автоматизирует прохождение мини-игры на лесопилке (ДВК) Использование /rll - вкл/выкл Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Скрипт полностью автоматизирует прохождение мини-игры на лесопилке (ДВК) Использование /rll - вкл/выкл Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "pinokio",
       "version": "1.2-new-engine",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T17:28:46.861686+00:00",
+      "updatedAt": "2026-12-25T06:05:14.537544+00:00",
       "enabled": true,
       "source": {
         "type": "external",
