@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 37,
-  "updatedAt": "2026-12-25T06:05:14.537752+00:00",
+  "catalogVersion": 38,
+  "updatedAt": "2026-12-25T13:50:38.082573+00:00",
   "items": [
     {
       "id": "arzmod-action-buttons",
       "name": "Action Buttons",
-      "description": "Кнопка взаимодействия с  анимацией, заменяет системный, появляется так-же на старом интерфейсеМир комиксов Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Кнопка взаимодействия с анимацией, заменяет системный, появляется так-же на старом интерфейсе Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Интерфейс",
-      "author": "Автор указан на ARZMOD",
+      "author": "OSPx",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-25T06:05:14.537475+00:00",
+      "updatedAt": "2026-12-25T13:50:38.082231+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -788,11 +788,13 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-19T12:09:24.620496+00:00",
+      "updatedAt": "2026-12-25T13:50:38.082433+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/dopolnenie-recconect-time-vyhod-po-taymeru",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/2235/546c0a68a1f9c74f197ee11279a83c6d50ec3dc32943cbd312b785d6ff882a98.lua",
+        "fileName": "Dopolnenie_Recconect_Time_Vyhod_po_taymeru.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1286,13 +1288,13 @@
     {
       "id": "arzmod-airbrake",
       "name": "AirBrake",
-      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "https://t.me/lua_arzmod",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-24T23:00:04.792746+00:00",
+      "updatedAt": "2026-12-25T13:50:38.082306+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1900,13 +1902,13 @@
     {
       "id": "arzmod-deposite-calculator",
       "name": "Deposite Calculator",
-      "description": "Данный скрипт может помочь вам в подсчёте прибыли с депозита при различных условиях с гибкой настройкой Использование Введите команду в игре для активации скрипта: /deposite Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Данный скрипт может помочь вам в подсчёте прибыли с депозита при различных условиях с гибкой настройкой Использование Введите команду в игре для активации скрипта: /deposite Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "t.me/mtg_mods",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T12:18:07.770755+00:00",
+      "updatedAt": "2026-12-25T13:50:38.082383+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3090,13 +3092,13 @@
     {
       "id": "arzmod-avto-piar-rodina-arizona",
       "name": "Авто пиар родина/аризона",
-      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "ЯБанан",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-25T06:05:14.537459+00:00",
+      "updatedAt": "2026-12-25T13:50:38.082156+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3162,13 +3164,13 @@
     {
       "id": "arzmod-avtoprohozhdenie-mini-igry-na-lesopilke-dvk",
       "name": "Автопрохождение мини-игры на лесопилке (ДВК)",
-      "description": "Скрипт полностью автоматизирует прохождение мини-игры на лесопилке (ДВК) Использование /rll - вкл/выкл Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Скрипт полностью автоматизирует прохождение мини-игры на лесопилке (ДВК) Использование /rll - вкл/выкл Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "pinokio",
       "version": "1.2-new-engine",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-25T06:05:14.537544+00:00",
+      "updatedAt": "2026-12-25T13:50:38.082327+00:00",
       "enabled": true,
       "source": {
         "type": "external",
