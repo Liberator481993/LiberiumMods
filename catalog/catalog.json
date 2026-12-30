@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 51,
-  "updatedAt": "2026-12-30T14:31:04.632020+00:00",
+  "catalogVersion": 52,
+  "updatedAt": "2026-12-30T23:46:09.157270+00:00",
   "items": [
     {
       "id": "arzmod-action-buttons",
@@ -27,10 +27,10 @@
       "description": "все интуитивно понятно, как всегда Использование /timer [время] [название] /atm главное меню Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Интерфейс",
       "author": "bartswag",
-      "version": "1.1",
+      "version": "Последняя",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-27T05:49:33.959760+00:00",
+      "updatedAt": "2026-12-30T23:46:09.157100+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -66,11 +66,13 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-17T22:11:22.025160+00:00",
+      "updatedAt": "2026-12-30T23:46:09.157006+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/arizona-mobile-stream-chat-modded-v1-5",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/3647/6dbf10be1e00fd79014f52222ba26860fe7f61eaff7690f018398b3573086bd3.lua",
+        "fileName": "Stream_Chat_Mod.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -96,13 +98,13 @@
     {
       "id": "arzmod-autoclicker",
       "name": "AutoClicker",
-      "description": "при появлении на экране мини-игры - автоматически срабатывает автокликер Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "при появлении на экране мини-игры - автоматически срабатывает автокликер Использование Автоматическая активация Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Интерфейс",
       "author": "bartswag",
       "version": "1.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-29T20:06:00.252101+00:00",
+      "updatedAt": "2026-12-30T23:46:09.157065+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1302,13 +1304,13 @@
     {
       "id": "arzmod-anti-dm",
       "name": "ANTI DM",
-      "description": "Убирает табличку о зелёной зоне а также анимацию при дм зз Использование Инструкции по использованию не предоставлены Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Убирает табличку о зелёной зоне а также анимацию при дм зз Использование Инструкции по использованию не предоставлены Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "@lua_arzmod",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-30T14:31:04.631815+00:00",
+      "updatedAt": "2026-12-30T23:46:09.157116+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1470,11 +1472,13 @@
       "version": "1.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T21:43:55.708483+00:00",
+      "updatedAt": "2026-12-30T23:46:09.157126+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/auto-drugs",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1048/b23dbf9d2bfbca9de7035b9fbc000c22fac226811ee82561e479b2a7256b6385.lua",
+        "fileName": "Auto_Drugs.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -3156,13 +3160,13 @@
     {
       "id": "arzmod-avto-piar-rodina-arizona",
       "name": "Авто пиар родина/аризона",
-      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "ЯБанан",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-30T14:31:04.631787+00:00",
+      "updatedAt": "2026-12-30T23:46:09.157094+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3534,13 +3538,13 @@
     {
       "id": "arzmod-autoeat-2",
       "name": "🍔 AutoEat",
-      "description": "❗️АвтоЕда:•Чипсы, рыба, мясо, мешок с мясом•Вручную выставлять при скольки ед голода хавать•Вручную выставлять кд команды /satiety❗️АвтоПитьё:•Пиво, спрайт•Кд питья от 1м до 15м Использование Запустить игру и ввести команду /aeat Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "❗️АвтоЕда:•Чипсы, рыба, мясо, мешок с мясом•Вручную выставлять при скольки ед голода хавать•Вручную выставлять кд команды /satiety❗️АвтоПитьё:•Пиво, спрайт•Кд питья от 1м до 15м Использование Запустить игру и ввести команду /aeat Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "Theopka",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-30T06:25:13.538459+00:00",
+      "updatedAt": "2026-12-30T23:46:09.157112+00:00",
       "enabled": true,
       "source": {
         "type": "external",
