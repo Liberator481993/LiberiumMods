@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 50,
-  "updatedAt": "2026-12-30T06:25:13.538694+00:00",
+  "catalogVersion": 51,
+  "updatedAt": "2026-12-30T14:31:04.632020+00:00",
   "items": [
     {
       "id": "arzmod-action-buttons",
@@ -1302,13 +1302,13 @@
     {
       "id": "arzmod-anti-dm",
       "name": "ANTI DM",
-      "description": "Убирает табличку о зелёной зоне а также анимацию при дм зз Использование Инструкции по использованию не предоставлены Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Убирает табличку о зелёной зоне а также анимацию при дм зз Использование Инструкции по использованию не предоставлены Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "@lua_arzmod",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-29T20:06:00.252300+00:00",
+      "updatedAt": "2026-12-30T14:31:04.631815+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1446,13 +1446,13 @@
     {
       "id": "arzmod-auto-maska",
       "name": "Auto Maska",
-      "description": "Автоматическое надевание маски по истечению срока действия Использование Активация: /mk Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Автоматическое надевание маски по истечению срока действия Использование Активация: /mk Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "Wallet",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-30T06:25:13.538357+00:00",
+      "updatedAt": "2026-12-30T14:31:04.631728+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -2902,6 +2902,24 @@
       }
     },
     {
+      "id": "arzmod-oglushalka-igrokov-nubo-rp-arizona-mobayl-i-dm-serverov",
+      "name": "Service Unavailable",
+      "description": "",
+      "category": "Скрипты",
+      "author": "Автор указан на ARZMOD",
+      "version": "Последняя",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2026-12-30T14:28:06.944753+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/oglushalka-igrokov-nubo-rp-arizona-mobayl-i-dm-serverov",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
       "id": "arzmod-silent-aim-2",
       "name": "silent aim",
       "description": "сайлент аим для неомлоадер, работает на обрезы и дигл, другие оружия не проверял Использование /amenu - меню /aim - вкл/выкл Комментарии (0) Войдите, чтобы оставить комментарий Войти",
@@ -3138,13 +3156,13 @@
     {
       "id": "arzmod-avto-piar-rodina-arizona",
       "name": "Авто пиар родина/аризона",
-      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "ЯБанан",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-30T06:25:13.538428+00:00",
+      "updatedAt": "2026-12-30T14:31:04.631787+00:00",
       "enabled": true,
       "source": {
         "type": "external",
