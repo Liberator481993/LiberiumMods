@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 58,
-  "updatedAt": "2027-01-02T06:11:08.919201+00:00",
+  "catalogVersion": 59,
+  "updatedAt": "2027-01-02T13:48:14.459165+00:00",
   "items": [
     {
       "id": "arzmod-action-buttons",
@@ -41,14 +41,14 @@
     },
     {
       "id": "arzmod-ammo-info",
-      "name": "ammo info",
-      "description": "показывает количество патронов в обойме на экране Использование /ammo - меню Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "name": "Ammo Info",
+      "description": "Скрипт показывает количество патронов в обойме на экране Использование /ammo - меню Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Интерфейс",
       "author": "pinokio",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2027-01-02T06:03:56.740212+00:00",
+      "updatedAt": "2027-01-02T13:48:14.458975+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -138,11 +138,13 @@
       "version": "2.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-15T13:54:52.224479+00:00",
+      "updatedAt": "2027-01-02T13:48:14.458752+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/autofill",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1048/939b964f1b16f0ba52dc6e72c6308259bbfd7aa4bdd6d59f2e33fc4f20221f3a.lua",
+        "fileName": "AutoFill.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1302,13 +1304,13 @@
     {
       "id": "arzmod-airbrake",
       "name": "AirBrake",
-      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "https://t.me/lua_arzmod",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2027-01-02T06:11:08.918912+00:00",
+      "updatedAt": "2027-01-02T13:48:14.458865+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1500,13 +1502,13 @@
     {
       "id": "arzmod-autodoor",
       "name": "AutoDoor",
-      "description": "Скрипт для автоматического открывания дверей в интерьерах, шлагбаумов, КПП, и т.д. (которые требуют нажатия клавиши \"Н\" или ввода команды /opengate) Использование Инструкции по использованию не предоставлены Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Скрипт для автоматического открывания дверей в интерьерах, шлагбаумов, КПП, и т.д. (которые требуют нажатия клавиши \"Н\" или ввода команды /opengate) Использование Инструкции по использованию не предоставлены Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "t.me/mtg_mods",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2027-01-01T19:58:01.616696+00:00",
+      "updatedAt": "2027-01-02T13:48:14.458925+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1518,13 +1520,13 @@
     {
       "id": "arzmod-autofaminvite",
       "name": "AutoFamInvite",
-      "description": "Cкрипт который автоматически высылает /faminvite игрокам в радиусе. Так-же, в меню, подгрузив инфу про ЛВЛа, скрипт проверяет игроков на лвл выше 2. Использование Введите команду в игре для активации скрипта: /faminv - меню, /finv - вкл./выкл. Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Cкрипт который автоматически высылает /faminvite игрокам в радиусе. Так-же, в меню, подгрузив инфу про ЛВЛа, скрипт проверяет игроков на лвл выше 2. Использование Введите команду в игре для активации скрипта: /faminv - меню, /finv - вкл./выкл. Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "Chorty, port by ospx",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-27T05:49:33.959737+00:00",
+      "updatedAt": "2027-01-02T13:48:14.458613+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1968,13 +1970,13 @@
     {
       "id": "arzmod-dronecam-arizona-rodina-mobile",
       "name": "DroneCam Arizona|Rodina Mobile",
-      "description": "Скрипт для сэмок красивых видео и для РП погони также подойдёт для слежки за транспорт с пассажирского места Использование /dmenu /drone /dhide Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Скрипт для сэмок красивых видео и для РП погони также подойдёт для слежки за транспорт с пассажирского места Использование /dmenu /drone /dhide Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "Victor Strand",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-31T06:23:21.467676+00:00",
+      "updatedAt": "2027-01-02T13:48:14.458677+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -2202,13 +2204,13 @@
     {
       "id": "arzmod-fps-up",
       "name": "FPS UP",
-      "description": "Скрипт предназначен для оптимизации производительности, увеличивая количество кадров в секунду (FPS) в игре. Использование Введите команду в игре для активации скрипта: /del Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Скрипт предназначен для оптимизации производительности, увеличивая количество кадров в секунду (FPS) в игре. Использование Введите команду в игре для активации скрипта: /del Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "t.me/lua_arz",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-20T17:28:46.861402+00:00",
+      "updatedAt": "2027-01-02T13:48:14.458701+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -2346,13 +2348,13 @@
     {
       "id": "arzmod-kbullertracers",
       "name": "KBullerTracers",
-      "description": "Трайсера пуль Использование Введите команду в игре для активации скрипта: /kbt Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Трайсера пуль Использование Введите команду в игре для активации скрипта: /kbt Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "неизвестно",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-17T05:53:28.060443+00:00",
+      "updatedAt": "2027-01-02T13:48:14.458723+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -2382,13 +2384,13 @@
     {
       "id": "arzmod-kolokol",
       "name": "Kolokol",
-      "description": "Продвинутый колокол с возможностью выбора звука и громкости ( При попадании звучит звук ) Использование Введите команду в игре для активации скрипта: /kolokol Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "Продвинутый колокол с возможностью выбора звука и громкости ( При попадании звучит звук ) Использование Введите команду в игре для активации скрипта: /kolokol Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "t.me/lua_helpers",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-17T05:54:06.209575+00:00",
+      "updatedAt": "2027-01-02T13:48:14.459008+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3144,11 +3146,13 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-28T06:29:48.737983+00:00",
+      "updatedAt": "2027-01-02T13:48:14.458763+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/avto-lovlya-obyavleniy",
+        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/1048/7215f2da48b51cc7b35fbbdbcf01a29c7a54635c3e9bcf09d6b0cda22afab4a4.lua",
+        "fileName": "CNN.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -3174,13 +3178,13 @@
     {
       "id": "arzmod-avto-piar-rodina-arizona",
       "name": "Авто пиар родина/аризона",
-      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "ЯБанан",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2027-01-02T06:11:08.919047+00:00",
+      "updatedAt": "2027-01-02T13:48:14.458932+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -3203,6 +3207,24 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/avto-eda-vip",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-avtomaticheskaya-registratsiya-na-novoe-mp",
+      "name": "автоматическая регистрация на новые мп",
+      "description": "автоматически регается на новые мп Использование /mp - меню Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "category": "Скрипты",
+      "author": "pinokio",
+      "version": "1.0.0",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2027-01-02T13:40:06.769892+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/avtomaticheskaya-registratsiya-na-novoe-mp",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
