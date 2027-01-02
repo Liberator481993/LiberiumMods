@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": 57,
-  "updatedAt": "2027-01-01T19:58:01.616887+00:00",
+  "catalogVersion": 58,
+  "updatedAt": "2027-01-02T06:11:08.919201+00:00",
   "items": [
     {
       "id": "arzmod-action-buttons",
@@ -35,6 +35,24 @@
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/alarmbs",
+        "publisher": "ARZMOD",
+        "syncMode": "public-page"
+      }
+    },
+    {
+      "id": "arzmod-ammo-info",
+      "name": "ammo info",
+      "description": "показывает количество патронов в обойме на экране Использование /ammo - меню Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "category": "Интерфейс",
+      "author": "pinokio",
+      "version": "1.0.0",
+      "game": "Arizona Mobile",
+      "loader": "",
+      "updatedAt": "2027-01-02T06:03:56.740212+00:00",
+      "enabled": true,
+      "source": {
+        "type": "external",
+        "listingUrl": "https://app.arzmod.com/mod/ammo-info",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -1284,13 +1302,13 @@
     {
       "id": "arzmod-airbrake",
       "name": "AirBrake",
-      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти",
+      "description": "Аир брейк Использование Введите команду в игре для активации скрипта: Два раза клик по фисту Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
       "category": "Скрипты",
       "author": "https://t.me/lua_arzmod",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2027-01-01T06:58:02.490565+00:00",
+      "updatedAt": "2027-01-02T06:11:08.918912+00:00",
       "enabled": true,
       "source": {
         "type": "external",
@@ -1452,13 +1470,11 @@
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2027-01-01T06:58:02.490471+00:00",
+      "updatedAt": "2027-01-02T06:11:08.918981+00:00",
       "enabled": true,
       "source": {
         "type": "external",
         "listingUrl": "https://app.arzmod.com/mod/auto-maska",
-        "downloadUrl": "https://app.arzmod.com/_app-backend/uploads/5493/6f851359c1ff5889ebee0cc1b0bb32f90a89dfea14782c24ac7e0c07c26b6278.lua",
-        "fileName": "Auto_Maska.lua",
         "publisher": "ARZMOD",
         "syncMode": "public-page"
       }
@@ -3158,13 +3174,13 @@
     {
       "id": "arzmod-avto-piar-rodina-arizona",
       "name": "Авто пиар родина/аризона",
-      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти Подробнее",
+      "description": "/apr Использование /apr Комментарии (0) Войдите, чтобы оставить комментарий Войти",
       "category": "Скрипты",
       "author": "ЯБанан",
       "version": "1.0.0",
       "game": "Arizona Mobile",
       "loader": "",
-      "updatedAt": "2026-12-30T23:46:09.157094+00:00",
+      "updatedAt": "2027-01-02T06:11:08.919047+00:00",
       "enabled": true,
       "source": {
         "type": "external",
